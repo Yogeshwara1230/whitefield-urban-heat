@@ -482,6 +482,63 @@ body {
   border: 1px solid rgba(15, 23, 42, 0.2);
 }
 
+/* On-map place name badges & hover tooltips */
+.place-label-wrapper {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.place-label-pill {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: 99px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  letter-spacing: 0.01em;
+}
+
+.place-label-pill.place-lake {
+  background: rgba(224, 242, 254, 0.92);
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.38);
+}
+
+.place-label-pill.place-green {
+  background: rgba(220, 252, 231, 0.92);
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.place-label-pill.place-tech {
+  background: rgba(254, 242, 242, 0.94);
+  color: #991b1b;
+  border-color: rgba(185, 28, 28, 0.38);
+}
+
+.leaflet-tooltip.cell-hover-tooltip {
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+}
+
+.leaflet-tooltip.cell-hover-tooltip::before {
+  display: none;
+}
+
 /* Badges & Pills */
 .badge {
   display: inline-flex;

@@ -2,6 +2,19 @@
 
 window.WF_MAPS = (function () {
   const instances = {};
+  let knownPlaces = [];
+
+  function escHtml(v) {
+    return String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function setPlaces(places) {
+    if (Array.isArray(places)) knownPlaces = places;
+  }
 
   function colorForLst(v) {
     if (v >= 40.5) return "#7f1d1d";
@@ -147,13 +160,61 @@ window.WF_MAPS = (function () {
       { attribution: "Tiles &copy; Esri", maxZoom: 18 }
     );
     cartoLight.addTo(map);
-    L.control.layers({ "Clean Light": cartoLight, OpenStreetMap: osm, Satellite: esriSat }).addTo(map);
+    const placePane = map.createPane("placeLabelsPane");
+    placePane.style.zIndex = 650;
+    placePane.style.pointerEvents = "none";
 
-    instances[containerId] = { map, layer: null, layersById: {} };
+    const placeLayer = L.layerGroup();
+    placeLayer.addTo(map);
+
+    L.control
+      .layers(
+        { "Clean Light": cartoLight, OpenStreetMap: osm, Satellite: esriSat },
+        { "Place Names": placeLayer }
+      )
+      .addTo(map);
+
+    instances[containerId] = { map, layer: null, placeLayer, layersById: {} };
     return instances[containerId];
   }
 
-  function renderLayer(containerId, geojson, mode, onCellClick, legendContainerId) {
+  function syncPlaceLabels(inst, places, showLabels = true) {
+    const list = (Array.isArray(places) && places.length > 0) ? places : knownPlaces;
+    inst.placeLayer.clearLayers();
+    if (!showLabels || !list || list.length === 0) return;
+
+    list.forEach((pl) => {
+      let cls = "";
+      if (pl.category === "Lake") cls = "place-lake";
+      else if (pl.category === "Green") cls = "place-green";
+      else if (pl.category === "Tech Hub" || pl.category === "Industrial") cls = "place-tech";
+
+      const icon = L.divIcon({
+        className: "place-label-wrapper",
+        html: `<span class="place-label-pill ${cls}">${escHtml(pl.name)}</span>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      L.marker([pl.lat, pl.lon], {
+        icon,
+        interactive: false,
+        pane: "placeLabelsPane",
+      }).addTo(inst.placeLayer);
+    });
+  }
+
+  function setPlaceLabelsVisible(containerId, visible) {
+    const inst = instances[containerId];
+    if (!inst) return;
+    if (visible) {
+      if (!inst.map.hasLayer(inst.placeLayer)) inst.placeLayer.addTo(inst.map);
+      syncPlaceLabels(inst, null, true);
+    } else {
+      if (inst.map.hasLayer(inst.placeLayer)) inst.map.removeLayer(inst.placeLayer);
+    }
+  }
+
+  function renderLayer(containerId, geojson, mode, onCellClick, legendContainerId, options = {}) {
     const inst = ensureMap(containerId);
     if (inst.layer) {
       inst.map.removeLayer(inst.layer);
@@ -171,19 +232,34 @@ window.WF_MAPS = (function () {
       onEachFeature: (feat, layer) => {
         const p = feat.properties;
         inst.layersById[p.cell_id] = layer;
-        let popupHtml = `<div style="min-width:210px;font-family:Inter,sans-serif;font-size:12px">
-          <div style="font-weight:700;font-size:13px;margin-bottom:4px">${p.cell_id} — ${p.locality_name || ""}</div>
-          <div style="color:#475569;margin-bottom:6px">${p.ward_name || ""}</div>`;
+
+        let metricLine = `LST: <b>${p.lst_celsius}°C</b> (${escHtml(p.regulation_zone)} Zone)`;
+        if (mode === "ndvi") metricLine = `NDVI: <b>${p.ndvi}</b> | Veg: ${p.vegetation_pct}%`;
+        else if (mode === "ndbi") metricLine = `NDBI: <b>${p.ndbi}</b> | Built: ${p.built_up_pct}%`;
+        else if (mode === "ndwi") metricLine = `NDWI: <b>${p.ndwi}</b> | Water: ${p.dist_to_water_m} m`;
+        else if (mode === "hotspots") metricLine = `${escHtml(p.hotspot_category)} (z=${p.gi_zscore})`;
+        else if (mode === "compliance") metricLine = `${escHtml(p.flag_type)} (ΔLST ${p.delta_lst_c >= 0 ? "+" : ""}${p.delta_lst_c}°C)`;
+
+        layer.bindTooltip(
+          `<div style="font-weight:700;font-size:12px;margin-bottom:2px">${escHtml(p.locality_name || p.ward_name)}</div>
+           <div style="opacity:0.8;font-size:10.5px">${escHtml(p.ward_name || "")} • ${escHtml(p.cell_id)}</div>
+           <div style="margin-top:2px">${metricLine}</div>`,
+          { sticky: true, direction: "top", offset: [0, -6], className: "cell-hover-tooltip" }
+        );
+
+        let popupHtml = `<div style="min-width:220px;font-family:Inter,sans-serif;font-size:12px">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:2px;color:#0f172a">${escHtml(p.locality_name || "")}</div>
+          <div style="color:#475569;margin-bottom:6px;font-size:11px">${escHtml(p.ward_name || "")} • <span style="font-family:monospace">${escHtml(p.cell_id)}</span></div>`;
         if (mode === "compliance") {
           popupHtml += `
-            <div><b>Flag:</b> ${p.flag_type}</div>
+            <div><b>Flag:</b> ${escHtml(p.flag_type)}</div>
             <div><b>ΔNDVI:</b> ${p.delta_ndvi} | <b>ΔBuilt:</b> ${p.delta_built_pct}%</div>
             <div><b>ΔLST:</b> ${p.delta_lst_c}°C</div>`;
         } else {
           popupHtml += `
-            <div><b>LST:</b> ${p.lst_celsius}°C | <b>Zone:</b> ${p.regulation_zone}</div>
+            <div><b>LST:</b> ${p.lst_celsius}°C | <b>Zone:</b> ${escHtml(p.regulation_zone)}</div>
             <div><b>NDVI:</b> ${p.ndvi} | <b>NDBI:</b> ${p.ndbi} | <b>NDWI:</b> ${p.ndwi}</div>
-            <div><b>Gi*:</b> ${p.hotspot_category} (z=${p.gi_zscore})</div>
+            <div><b>Gi*:</b> ${escHtml(p.hotspot_category)} (z=${p.gi_zscore})</div>
             <div><b>Priority:</b> ${p.priority_score}/100</div>`;
         }
         popupHtml += `</div>`;
@@ -196,6 +272,14 @@ window.WF_MAPS = (function () {
 
     if (geojson.features && geojson.features.length > 0) {
       inst.map.fitBounds(inst.layer.getBounds(), { padding: [14, 14] });
+    }
+
+    const showLabels = options.showPlaceLabels !== false;
+    syncPlaceLabels(inst, options.places || geojson.places, showLabels);
+    if (!showLabels && inst.map.hasLayer(inst.placeLayer)) {
+      inst.map.removeLayer(inst.placeLayer);
+    } else if (showLabels && !inst.map.hasLayer(inst.placeLayer)) {
+      inst.placeLayer.addTo(inst.map);
     }
 
     if (legendContainerId) {
@@ -221,5 +305,5 @@ window.WF_MAPS = (function () {
     return true;
   }
 
-  return { ensureMap, renderLayer, focusCell, colorForZone };
+  return { ensureMap, renderLayer, focusCell, colorForZone, setPlaces, setPlaceLabelsVisible };
 })();

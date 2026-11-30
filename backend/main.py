@@ -26,6 +26,7 @@ from config.settings import (
     ROLE_PERMISSIONS,
     SEASONS,
     STUDY_BBOX,
+    WHITEFIELD_PLACES,
 )
 
 app = FastAPI(
@@ -152,6 +153,7 @@ def get_overview(
         "data_provenance": rows[0]["data_provenance"],
         "seasons": [{"date": s["date"], "label": s["label"], "satellite": s["satellite"]} for s in SEASONS],
         "wards": wards,
+        "places": WHITEFIELD_PLACES,
         "kpis": {
             "mean_lst_c": mean_lst,
             "max_lst_c": max_cell["lst_celsius"],
@@ -233,6 +235,7 @@ def _build_grid_payload(
         "type": "FeatureCollection",
         "obs_date": obs_date,
         "count": len(features),
+        "places": WHITEFIELD_PLACES,
         "features": features,
     }
 

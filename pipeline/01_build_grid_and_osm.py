@@ -27,6 +27,7 @@ from config.settings import (
     STUDY_BBOX,
     UTM_CRS,
     WGS84_CRS,
+    WHITEFIELD_PLACES,
 )
 
 # Representative BBMP ward / locality centroids inside and bordering Whitefield
@@ -134,6 +135,10 @@ def build_grid(fetch_osm: bool = False) -> gpd.GeoDataFrame:
         {**wd, "xy": to_utm.transform(wd["lon"], wd["lat"])}
         for wd in WARD_ANCHORS
     ]
+    places_utm = [
+        {**pl, "xy": to_utm.transform(pl["lon"], pl["lat"])}
+        for pl in WHITEFIELD_PLACES
+    ]
     corridors_utm = [
         (*to_utm.transform(lon1, lat1), *to_utm.transform(lon2, lat2), w)
         for (lat1, lon1, lat2, lon2, w) in MAJOR_CORRIDORS
@@ -161,10 +166,14 @@ def build_grid(fetch_osm: bool = False) -> gpd.GeoDataFrame:
 
             cell_id = f"WF-R{r + 1:02d}-C{c + 1:02d}"
 
-            # Assign nearest ward / locality
+            # Assign nearest ward and nearest specific Whitefield place/locality
             nearest_ward = min(
                 wards_utm,
                 key=lambda w: math.hypot(cx - w["xy"][0], cy - w["xy"][1]),
+            )
+            nearest_place = min(
+                places_utm,
+                key=lambda p: math.hypot(cx - p["xy"][0], cy - p["xy"][1]),
             )
 
             # Distance to nearest waterbody edge
@@ -228,7 +237,7 @@ def build_grid(fetch_osm: bool = False) -> gpd.GeoDataFrame:
                     "row_idx": r + 1,
                     "col_idx": c + 1,
                     "ward_name": nearest_ward["ward"],
-                    "locality_name": nearest_ward["locality"],
+                    "locality_name": nearest_place["name"],
                     "center_lat": round(c_lat, 5),
                     "center_lon": round(c_lon, 5),
                     "elevation_m": round(float(elev_m), 1),

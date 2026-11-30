@@ -26,6 +26,7 @@
     mapSearch: "",
     mapWard: "All",
     mapZone: "All",
+    showPlaceLabels: true,
     shapData: null,
     modelsData: null,
     validationData: null,
@@ -317,11 +318,18 @@
           </select>
         </div>
         <div class="toolbar-item" style="flex:1;min-width:190px">
-          <label>Search Cell ID or Locality</label>
+          <label>Search Place, Ward or Cell ID</label>
           <div style="display:flex;gap:6px">
-            <input id="hmSearch" class="input-ctrl" style="flex:1" placeholder="e.g. WF-R08-C08, ITPL, Varthur..." value="${esc(state.mapSearch)}" />
+            <input id="hmSearch" class="input-ctrl" style="flex:1" placeholder="e.g. ITPL, Varthur Lake, Brookefield, Hope Farm..." value="${esc(state.mapSearch)}" />
             <button id="hmSearchBtn" class="btn btn-primary btn-sm">Find</button>
           </div>
+        </div>
+        <div class="toolbar-item" style="justify-content:flex-end">
+          <label>Map Overlay</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;text-transform:none;color:var(--text);cursor:pointer;padding:5px 8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff">
+            <input id="hmPlaceLabels" type="checkbox" ${state.showPlaceLabels ? "checked" : ""} />
+            Place Names
+          </label>
         </div>
       </div>
 
@@ -348,7 +356,10 @@
         zone: state.mapZone,
         search: state.mapSearch,
       });
-      WF_MAPS.renderLayer("heatMapCanvas", geo, state.mapLayer, showInspector, "heatMapLegend");
+      WF_MAPS.renderLayer("heatMapCanvas", geo, state.mapLayer, showInspector, "heatMapLegend", {
+        places: geo.places,
+        showPlaceLabels: state.showPlaceLabels,
+      });
       if (geo.features.length > 0) {
         const target = geo.features.find((f) => f.properties.cell_id === state.selectedCellId) || geo.features[0];
         showInspector(target.properties);
@@ -364,8 +375,8 @@
       insp.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div>
-            <div class="mono" style="font-size:15px;font-weight:800">${esc(p.cell_id)}</div>
-            <div style="font-size:12px;color:var(--text-muted)">${esc(p.locality_name)} • ${esc(p.ward_name)}</div>
+            <div style="font-size:15.5px;font-weight:800;color:var(--text)">${esc(p.locality_name)}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${esc(p.ward_name)} • <span class="mono">${esc(p.cell_id)}</span></div>
           </div>
           ${zoneBadge(p.regulation_zone)}
         </div>
@@ -424,6 +435,10 @@
     el.querySelector("#hmZone").onchange = (e) => {
       state.mapZone = e.target.value;
       draw();
+    };
+    el.querySelector("#hmPlaceLabels").onchange = (e) => {
+      state.showPlaceLabels = e.target.checked;
+      WF_MAPS.setPlaceLabelsVisible("heatMapCanvas", state.showPlaceLabels);
     };
     el.querySelector("#hmSearchBtn").onclick = () => {
       state.mapSearch = el.querySelector("#hmSearch").value.trim();
@@ -1237,6 +1252,7 @@
     const ov = await WF_API.overview();
     state.overview = ov;
     state.obsDate = ov.obs_date;
+    WF_MAPS.setPlaces(ov.places || []);
 
     document.getElementById("provenanceBadge").textContent = ov.data_provenance;
 

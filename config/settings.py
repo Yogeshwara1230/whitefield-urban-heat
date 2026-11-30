@@ -115,6 +115,38 @@ GREEN_POCKETS = [
     {"name": "Channasandra Orchard Belt", "lat": 12.9950, "lon": 77.7710, "strength": 0.78, "sigma_m": 950},
 ]
 
+# Granular Whitefield places & landmarks for cell naming and on-map place labels
+WHITEFIELD_PLACES = [
+    {"name": "ITPL / ITPB Tech Park", "category": "Tech Hub", "lat": 12.9852, "lon": 77.7365},
+    {"name": "EPIP Zone / Vydehi", "category": "Tech Hub", "lat": 12.9785, "lon": 77.7265},
+    {"name": "Hope Farm Junction", "category": "Commercial", "lat": 12.9840, "lon": 77.7532},
+    {"name": "Graphite India Junction", "category": "Industrial", "lat": 12.9812, "lon": 77.7130},
+    {"name": "Hoodi Circle / Metro", "category": "Transit", "lat": 12.9918, "lon": 77.7160},
+    {"name": "Garudachar Palya", "category": "Residential", "lat": 12.9970, "lon": 77.7055},
+    {"name": "Doddanekundi", "category": "Residential", "lat": 12.9740, "lon": 77.7055},
+    {"name": "Brookefield / AECS Layout", "category": "Commercial", "lat": 12.9635, "lon": 77.7130},
+    {"name": "Kundalahalli Lake", "category": "Lake", "lat": 12.9688, "lon": 77.7163},
+    {"name": "Chinnappanahalli Lake", "category": "Lake", "lat": 12.9635, "lon": 77.7085},
+    {"name": "Varthur Lake", "category": "Lake", "lat": 12.9535, "lon": 77.7355},
+    {"name": "Varthur Kodi", "category": "Commercial", "lat": 12.9540, "lon": 77.7495},
+    {"name": "Ramagondanahalli", "category": "Residential", "lat": 12.9608, "lon": 77.7455},
+    {"name": "Siddapura", "category": "Residential", "lat": 12.9590, "lon": 77.7285},
+    {"name": "Nallurhalli", "category": "Residential", "lat": 12.9708, "lon": 77.7368},
+    {"name": "Pattandur Agrahara Lake", "category": "Lake", "lat": 12.9818, "lon": 77.7435},
+    {"name": "Sheelavanthakere Lake", "category": "Lake", "lat": 12.9765, "lon": 77.7525},
+    {"name": "Hagadur", "category": "Residential", "lat": 12.9715, "lon": 77.7555},
+    {"name": "Immadahalli", "category": "Residential", "lat": 12.9745, "lon": 77.7675},
+    {"name": "Whitefield Main Rd / Nexus", "category": "Commercial", "lat": 12.9648, "lon": 77.7485},
+    {"name": "Sathya Sai Ashram", "category": "Green", "lat": 12.9915, "lon": 77.7555},
+    {"name": "Channasandra", "category": "Residential", "lat": 12.9915, "lon": 77.7655},
+    {"name": "Kadugodi Railway Stn", "category": "Transit", "lat": 13.0002, "lon": 77.7580},
+    {"name": "Kadugodi Tree Park", "category": "Green", "lat": 13.0075, "lon": 77.7640},
+    {"name": "Sadaramangala Lake", "category": "Lake", "lat": 12.9985, "lon": 77.7448},
+    {"name": "Seegehalli / Belathur", "category": "Residential", "lat": 13.0090, "lon": 77.7420},
+    {"name": "Kumbena Agrahara", "category": "Residential", "lat": 13.0070, "lon": 77.7240},
+    {"name": "Varthur Eastern Wetlands", "category": "Green", "lat": 12.9555, "lon": 77.7660},
+]
+
 # Proposed Heat Regulation Zones (Explicitly marked as policy proposals)
 REGULATION_ZONES = {
     "Red": {
