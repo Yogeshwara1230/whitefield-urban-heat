@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
@@ -19,6 +20,7 @@ from backend.simulator import evaluate_whatif
 from config.settings import (
     DATA_DIR,
     DEFAULT_DATE,
+    DEFAULT_SQLITE_PATH,
     FRONTEND_DIR,
     LIMITATIONS,
     MODELS_DIR,
@@ -29,10 +31,21 @@ from config.settings import (
     WHITEFIELD_PLACES,
 )
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if not DEFAULT_SQLITE_PATH.exists() or not (MODELS_DIR / "best_lst_model.joblib").exists():
+        from run_pipeline import run_all
+
+        run_all(fetch_osm=False)
+    yield
+
+
 app = FastAPI(
     title="Whitefield Urban Heat Decision-Support API",
     description="Satellite thermal analytics, PySAL Gi* hotspots, XGBoost+SHAP predictions, and BBMP/BDA heat-zone screening.",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

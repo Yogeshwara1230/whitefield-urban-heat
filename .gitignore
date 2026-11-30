@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 data/whitefield_heat.db
 models/*.joblib
+whitefield-urban-heat/
