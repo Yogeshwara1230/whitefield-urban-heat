@@ -27,14 +27,16 @@ if (
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-import uvicorn  # noqa: E402
 from run_pipeline import run_all as run_pipeline_all  # noqa: E402
+from run_server import start_server  # noqa: E402
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run full pipeline and launch Whitefield Urban Heat server.")
     parser.add_argument("--fetch-osm", action="store_true", help="Fetch live OpenStreetMap features via OSMnx")
     parser.add_argument("--with-tests", action="store_true", help="Run pytest suite before starting server")
+    parser.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     args = parser.parse_args()
 
     run_pipeline_all(fetch_osm=args.fetch_osm)
@@ -47,8 +49,7 @@ def main() -> None:
         if rc != 0:
             raise SystemExit(rc)
 
-    print("\n=== Starting Web Server at http://127.0.0.1:8000 (API Docs: /docs) ===")
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=False)
+    start_server(host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
