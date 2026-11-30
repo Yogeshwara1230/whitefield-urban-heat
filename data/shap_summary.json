@@ -1,0 +1,117 @@
+{
+  "model_name": "XGBoost",
+  "obs_date": "2025-04-10",
+  "expected_base_lst_c": 34.55,
+  "global_ranking": [
+    {
+      "feature": "ambient_c",
+      "label": "Seasonal Background Air Temp",
+      "unit": "\u00b0C",
+      "mean_abs_shap_c": 3.7368,
+      "max_abs_shap_c": 3.9662,
+      "correlation_with_lst": 0.0,
+      "direction": "Seasonal Baseline",
+      "is_spatial_driver": false
+    },
+    {
+      "feature": "built_up_pct",
+      "label": "Built-Up Impervious Surface (%)",
+      "unit": "%",
+      "mean_abs_shap_c": 1.3076,
+      "max_abs_shap_c": 3.4165,
+      "correlation_with_lst": 0.939,
+      "direction": "Warming (+LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "ndbi",
+      "label": "Built-Up Index (NDBI)",
+      "unit": "index (-1 to +1)",
+      "mean_abs_shap_c": 0.6931,
+      "max_abs_shap_c": 1.6698,
+      "correlation_with_lst": 0.949,
+      "direction": "Warming (+LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "dist_to_water_m",
+      "label": "Distance to Nearest Lake",
+      "unit": "meters",
+      "mean_abs_shap_c": 0.4122,
+      "max_abs_shap_c": 1.7323,
+      "correlation_with_lst": -0.148,
+      "direction": "Warming (+LST away from water)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "road_density_km_km2",
+      "label": "Road Density",
+      "unit": "km / km\u00b2",
+      "mean_abs_shap_c": 0.2371,
+      "max_abs_shap_c": 1.1453,
+      "correlation_with_lst": 0.777,
+      "direction": "Warming (+LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "ndwi",
+      "label": "Water / Moisture Index (NDWI)",
+      "unit": "index (-1 to +1)",
+      "mean_abs_shap_c": 0.1972,
+      "max_abs_shap_c": 1.3556,
+      "correlation_with_lst": -0.634,
+      "direction": "Cooling (-LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "ndvi",
+      "label": "Vegetation Index (NDVI)",
+      "unit": "index (-1 to +1)",
+      "mean_abs_shap_c": 0.1764,
+      "max_abs_shap_c": 0.5169,
+      "correlation_with_lst": -0.721,
+      "direction": "Cooling (-LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "elevation_m",
+      "label": "Elevation (SRTM)",
+      "unit": "meters",
+      "mean_abs_shap_c": 0.1657,
+      "max_abs_shap_c": 0.8342,
+      "correlation_with_lst": 0.001,
+      "direction": "Cooling (-LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "vegetation_pct",
+      "label": "Vegetation Canopy Cover (%)",
+      "unit": "%",
+      "mean_abs_shap_c": 0.1322,
+      "max_abs_shap_c": 0.4364,
+      "correlation_with_lst": -0.664,
+      "direction": "Cooling (-LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "population_density",
+      "label": "Population Density (WorldPop)",
+      "unit": "people / km\u00b2",
+      "mean_abs_shap_c": 0.0563,
+      "max_abs_shap_c": 0.1586,
+      "correlation_with_lst": 0.837,
+      "direction": "Cooling (-LST)",
+      "is_spatial_driver": true
+    },
+    {
+      "feature": "nighttime_lights",
+      "label": "Nighttime Lights (VIIRS)",
+      "unit": "nW/cm\u00b2/sr",
+      "mean_abs_shap_c": 0.025,
+      "max_abs_shap_c": 0.1133,
+      "correlation_with_lst": 0.67,
+      "direction": "Warming (+LST)",
+      "is_spatial_driver": true
+    }
+  ]
+}

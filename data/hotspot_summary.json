@@ -1,0 +1,515 @@
+{
+  "default_date": "2025-04-10",
+  "by_date": {
+    "2023-04-12": {
+      "obs_date": "2023-04-12",
+      "season_label": "Summer 2023",
+      "morans_i": 0.5369,
+      "morans_p_sim": 0.002,
+      "morans_z_sim": 18.2,
+      "cluster_counts": {
+        "Not Significant": 167,
+        "Hot Spot (99%)": 43,
+        "Cool Spot (90%)": 19,
+        "Cool Spot (95%)": 17,
+        "Cool Spot (99%)": 16,
+        "Hot Spot (95%)": 15,
+        "Hot Spot (90%)": 11
+      },
+      "mean_lst_c": 35.64,
+      "max_lst_c": 42.77,
+      "min_lst_c": 26.55,
+      "land_use_vs_lst": [
+        {
+          "land_cover_class": "High-Density IT / Commercial",
+          "cell_count": 18,
+          "mean_lst_c": 41.09,
+          "median_lst_c": 41.27,
+          "min_lst_c": 39.44,
+          "max_lst_c": 42.77,
+          "std_lst_c": 0.92
+        },
+        {
+          "land_cover_class": "Dense Urban Residential",
+          "cell_count": 13,
+          "mean_lst_c": 40.27,
+          "median_lst_c": 40.17,
+          "min_lst_c": 38.13,
+          "max_lst_c": 42.22,
+          "std_lst_c": 1.24
+        },
+        {
+          "land_cover_class": "Mixed Urban / Transit",
+          "cell_count": 63,
+          "mean_lst_c": 38.12,
+          "median_lst_c": 37.94,
+          "min_lst_c": 35.67,
+          "max_lst_c": 40.45,
+          "std_lst_c": 1.24
+        },
+        {
+          "land_cover_class": "Peri-Urban / Open Land",
+          "cell_count": 136,
+          "mean_lst_c": 34.76,
+          "median_lst_c": 34.57,
+          "min_lst_c": 31.68,
+          "max_lst_c": 37.53,
+          "std_lst_c": 1.08
+        },
+        {
+          "land_cover_class": "Urban Green / Plantation",
+          "cell_count": 45,
+          "mean_lst_c": 33.53,
+          "median_lst_c": 33.71,
+          "min_lst_c": 31.08,
+          "max_lst_c": 35.07,
+          "std_lst_c": 0.99
+        },
+        {
+          "land_cover_class": "Water Body / Wetland",
+          "cell_count": 13,
+          "mean_lst_c": 28.01,
+          "median_lst_c": 27.65,
+          "min_lst_c": 26.55,
+          "max_lst_c": 30.54,
+          "std_lst_c": 1.16
+        }
+      ],
+      "water_buffer_decay": [
+        {
+          "distance_band": "0\u2013250 m",
+          "cell_count": 22,
+          "mean_lst_c": 31.33
+        },
+        {
+          "distance_band": "250\u2013500 m",
+          "cell_count": 26,
+          "mean_lst_c": 36.85
+        },
+        {
+          "distance_band": "500\u20131000 m",
+          "cell_count": 53,
+          "mean_lst_c": 37.77
+        },
+        {
+          "distance_band": "1000\u20131500 m",
+          "cell_count": 43,
+          "mean_lst_c": 36.79
+        },
+        {
+          "distance_band": "> 1500 m",
+          "cell_count": 144,
+          "mean_lst_c": 34.96
+        }
+      ]
+    },
+    "2023-12-18": {
+      "obs_date": "2023-12-18",
+      "season_label": "Winter 2023",
+      "morans_i": 0.5868,
+      "morans_p_sim": 0.002,
+      "morans_z_sim": 19.63,
+      "cluster_counts": {
+        "Not Significant": 149,
+        "Hot Spot (99%)": 48,
+        "Cool Spot (90%)": 24,
+        "Cool Spot (95%)": 23,
+        "Cool Spot (99%)": 20,
+        "Hot Spot (95%)": 15,
+        "Hot Spot (90%)": 9
+      },
+      "mean_lst_c": 28.36,
+      "max_lst_c": 35.85,
+      "min_lst_c": 22.0,
+      "land_use_vs_lst": [
+        {
+          "land_cover_class": "High-Density IT / Commercial",
+          "cell_count": 19,
+          "mean_lst_c": 33.71,
+          "median_lst_c": 33.82,
+          "min_lst_c": 31.49,
+          "max_lst_c": 35.85,
+          "std_lst_c": 1.04
+        },
+        {
+          "land_cover_class": "Dense Urban Residential",
+          "cell_count": 16,
+          "mean_lst_c": 33.02,
+          "median_lst_c": 32.84,
+          "min_lst_c": 30.51,
+          "max_lst_c": 35.39,
+          "std_lst_c": 1.38
+        },
+        {
+          "land_cover_class": "Mixed Urban / Transit",
+          "cell_count": 66,
+          "mean_lst_c": 30.53,
+          "median_lst_c": 30.52,
+          "min_lst_c": 26.34,
+          "max_lst_c": 33.26,
+          "std_lst_c": 1.38
+        },
+        {
+          "land_cover_class": "Peri-Urban / Open Land",
+          "cell_count": 122,
+          "mean_lst_c": 27.28,
+          "median_lst_c": 27.21,
+          "min_lst_c": 24.07,
+          "max_lst_c": 29.87,
+          "std_lst_c": 1.05
+        },
+        {
+          "land_cover_class": "Urban Green / Plantation",
+          "cell_count": 52,
+          "mean_lst_c": 26.28,
+          "median_lst_c": 26.52,
+          "min_lst_c": 24.03,
+          "max_lst_c": 29.51,
+          "std_lst_c": 1.12
+        },
+        {
+          "land_cover_class": "Water Body / Wetland",
+          "cell_count": 13,
+          "mean_lst_c": 22.2,
+          "median_lst_c": 22.0,
+          "min_lst_c": 22.0,
+          "max_lst_c": 23.68,
+          "std_lst_c": 0.51
+        }
+      ],
+      "water_buffer_decay": [
+        {
+          "distance_band": "0\u2013250 m",
+          "cell_count": 22,
+          "mean_lst_c": 24.78
+        },
+        {
+          "distance_band": "250\u2013500 m",
+          "cell_count": 26,
+          "mean_lst_c": 29.46
+        },
+        {
+          "distance_band": "500\u20131000 m",
+          "cell_count": 53,
+          "mean_lst_c": 30.51
+        },
+        {
+          "distance_band": "1000\u20131500 m",
+          "cell_count": 43,
+          "mean_lst_c": 29.54
+        },
+        {
+          "distance_band": "> 1500 m",
+          "cell_count": 144,
+          "mean_lst_c": 27.56
+        }
+      ]
+    },
+    "2024-04-14": {
+      "obs_date": "2024-04-14",
+      "season_label": "Summer 2024 (Heatwave)",
+      "morans_i": 0.5296,
+      "morans_p_sim": 0.002,
+      "morans_z_sim": 17.78,
+      "cluster_counts": {
+        "Not Significant": 162,
+        "Hot Spot (99%)": 43,
+        "Cool Spot (90%)": 25,
+        "Cool Spot (95%)": 21,
+        "Hot Spot (95%)": 16,
+        "Cool Spot (99%)": 12,
+        "Hot Spot (90%)": 9
+      },
+      "mean_lst_c": 39.41,
+      "max_lst_c": 45.5,
+      "min_lst_c": 30.42,
+      "land_use_vs_lst": [
+        {
+          "land_cover_class": "High-Density IT / Commercial",
+          "cell_count": 19,
+          "mean_lst_c": 44.66,
+          "median_lst_c": 44.88,
+          "min_lst_c": 43.06,
+          "max_lst_c": 45.5,
+          "std_lst_c": 0.87
+        },
+        {
+          "land_cover_class": "Dense Urban Residential",
+          "cell_count": 22,
+          "mean_lst_c": 43.82,
+          "median_lst_c": 43.97,
+          "min_lst_c": 41.5,
+          "max_lst_c": 45.5,
+          "std_lst_c": 1.23
+        },
+        {
+          "land_cover_class": "Mixed Urban / Transit",
+          "cell_count": 65,
+          "mean_lst_c": 41.44,
+          "median_lst_c": 41.36,
+          "min_lst_c": 37.46,
+          "max_lst_c": 44.03,
+          "std_lst_c": 1.21
+        },
+        {
+          "land_cover_class": "Peri-Urban / Open Land",
+          "cell_count": 137,
+          "mean_lst_c": 38.28,
+          "median_lst_c": 38.11,
+          "min_lst_c": 35.27,
+          "max_lst_c": 41.19,
+          "std_lst_c": 1.01
+        },
+        {
+          "land_cover_class": "Urban Green / Plantation",
+          "cell_count": 32,
+          "mean_lst_c": 37.19,
+          "median_lst_c": 37.2,
+          "min_lst_c": 35.26,
+          "max_lst_c": 38.71,
+          "std_lst_c": 0.96
+        },
+        {
+          "land_cover_class": "Water Body / Wetland",
+          "cell_count": 13,
+          "mean_lst_c": 31.5,
+          "median_lst_c": 31.0,
+          "min_lst_c": 30.42,
+          "max_lst_c": 33.79,
+          "std_lst_c": 1.08
+        }
+      ],
+      "water_buffer_decay": [
+        {
+          "distance_band": "0\u2013250 m",
+          "cell_count": 22,
+          "mean_lst_c": 34.81
+        },
+        {
+          "distance_band": "250\u2013500 m",
+          "cell_count": 26,
+          "mean_lst_c": 40.69
+        },
+        {
+          "distance_band": "500\u20131000 m",
+          "cell_count": 53,
+          "mean_lst_c": 41.52
+        },
+        {
+          "distance_band": "1000\u20131500 m",
+          "cell_count": 43,
+          "mean_lst_c": 40.57
+        },
+        {
+          "distance_band": "> 1500 m",
+          "cell_count": 144,
+          "mean_lst_c": 38.76
+        }
+      ]
+    },
+    "2024-11-22": {
+      "obs_date": "2024-11-22",
+      "season_label": "Post-Monsoon 2024",
+      "morans_i": 0.5581,
+      "morans_p_sim": 0.002,
+      "morans_z_sim": 18.64,
+      "cluster_counts": {
+        "Not Significant": 166,
+        "Hot Spot (99%)": 43,
+        "Cool Spot (95%)": 22,
+        "Cool Spot (90%)": 17,
+        "Cool Spot (99%)": 15,
+        "Hot Spot (95%)": 14,
+        "Hot Spot (90%)": 11
+      },
+      "mean_lst_c": 30.6,
+      "max_lst_c": 38.43,
+      "min_lst_c": 22.0,
+      "land_use_vs_lst": [
+        {
+          "land_cover_class": "High-Density IT / Commercial",
+          "cell_count": 19,
+          "mean_lst_c": 36.2,
+          "median_lst_c": 36.34,
+          "min_lst_c": 34.16,
+          "max_lst_c": 38.07,
+          "std_lst_c": 1.14
+        },
+        {
+          "land_cover_class": "Dense Urban Residential",
+          "cell_count": 27,
+          "mean_lst_c": 35.2,
+          "median_lst_c": 35.05,
+          "min_lst_c": 32.63,
+          "max_lst_c": 38.43,
+          "std_lst_c": 1.29
+        },
+        {
+          "land_cover_class": "Mixed Urban / Transit",
+          "cell_count": 63,
+          "mean_lst_c": 32.36,
+          "median_lst_c": 32.21,
+          "min_lst_c": 29.04,
+          "max_lst_c": 34.62,
+          "std_lst_c": 1.26
+        },
+        {
+          "land_cover_class": "Peri-Urban / Open Land",
+          "cell_count": 113,
+          "mean_lst_c": 29.44,
+          "median_lst_c": 29.31,
+          "min_lst_c": 26.56,
+          "max_lst_c": 32.1,
+          "std_lst_c": 1.02
+        },
+        {
+          "land_cover_class": "Urban Green / Plantation",
+          "cell_count": 53,
+          "mean_lst_c": 28.49,
+          "median_lst_c": 28.67,
+          "min_lst_c": 26.07,
+          "max_lst_c": 32.01,
+          "std_lst_c": 1.13
+        },
+        {
+          "land_cover_class": "Water Body / Wetland",
+          "cell_count": 13,
+          "mean_lst_c": 22.92,
+          "median_lst_c": 22.47,
+          "min_lst_c": 22.0,
+          "max_lst_c": 25.52,
+          "std_lst_c": 1.1
+        }
+      ],
+      "water_buffer_decay": [
+        {
+          "distance_band": "0\u2013250 m",
+          "cell_count": 22,
+          "mean_lst_c": 26.14
+        },
+        {
+          "distance_band": "250\u2013500 m",
+          "cell_count": 26,
+          "mean_lst_c": 31.8
+        },
+        {
+          "distance_band": "500\u20131000 m",
+          "cell_count": 53,
+          "mean_lst_c": 32.84
+        },
+        {
+          "distance_band": "1000\u20131500 m",
+          "cell_count": 43,
+          "mean_lst_c": 31.96
+        },
+        {
+          "distance_band": "> 1500 m",
+          "cell_count": 144,
+          "mean_lst_c": 29.82
+        }
+      ]
+    },
+    "2025-04-10": {
+      "obs_date": "2025-04-10",
+      "season_label": "Summer 2025 (Latest)",
+      "morans_i": 0.5445,
+      "morans_p_sim": 0.002,
+      "morans_z_sim": 18.26,
+      "cluster_counts": {
+        "Not Significant": 168,
+        "Hot Spot (99%)": 41,
+        "Cool Spot (90%)": 20,
+        "Cool Spot (95%)": 18,
+        "Hot Spot (95%)": 16,
+        "Cool Spot (99%)": 14,
+        "Hot Spot (90%)": 11
+      },
+      "mean_lst_c": 38.83,
+      "max_lst_c": 45.5,
+      "min_lst_c": 29.53,
+      "land_use_vs_lst": [
+        {
+          "land_cover_class": "High-Density IT / Commercial",
+          "cell_count": 19,
+          "mean_lst_c": 44.13,
+          "median_lst_c": 44.03,
+          "min_lst_c": 42.13,
+          "max_lst_c": 45.5,
+          "std_lst_c": 1.09
+        },
+        {
+          "land_cover_class": "Dense Urban Residential",
+          "cell_count": 32,
+          "mean_lst_c": 43.18,
+          "median_lst_c": 43.16,
+          "min_lst_c": 40.25,
+          "max_lst_c": 45.5,
+          "std_lst_c": 1.31
+        },
+        {
+          "land_cover_class": "Mixed Urban / Transit",
+          "cell_count": 62,
+          "mean_lst_c": 40.56,
+          "median_lst_c": 40.72,
+          "min_lst_c": 36.98,
+          "max_lst_c": 43.41,
+          "std_lst_c": 1.23
+        },
+        {
+          "land_cover_class": "Peri-Urban / Open Land",
+          "cell_count": 136,
+          "mean_lst_c": 37.53,
+          "median_lst_c": 37.48,
+          "min_lst_c": 34.78,
+          "max_lst_c": 40.0,
+          "std_lst_c": 0.96
+        },
+        {
+          "land_cover_class": "Urban Green / Plantation",
+          "cell_count": 26,
+          "mean_lst_c": 36.4,
+          "median_lst_c": 36.38,
+          "min_lst_c": 34.15,
+          "max_lst_c": 38.03,
+          "std_lst_c": 1.05
+        },
+        {
+          "land_cover_class": "Water Body / Wetland",
+          "cell_count": 13,
+          "mean_lst_c": 30.71,
+          "median_lst_c": 30.24,
+          "min_lst_c": 29.53,
+          "max_lst_c": 32.78,
+          "std_lst_c": 1.03
+        }
+      ],
+      "water_buffer_decay": [
+        {
+          "distance_band": "0\u2013250 m",
+          "cell_count": 22,
+          "mean_lst_c": 34.1
+        },
+        {
+          "distance_band": "250\u2013500 m",
+          "cell_count": 26,
+          "mean_lst_c": 39.91
+        },
+        {
+          "distance_band": "500\u20131000 m",
+          "cell_count": 53,
+          "mean_lst_c": 41.08
+        },
+        {
+          "distance_band": "1000\u20131500 m",
+          "cell_count": 43,
+          "mean_lst_c": 40.21
+        },
+        {
+          "distance_band": "> 1500 m",
+          "cell_count": 144,
+          "mean_lst_c": 38.13
+        }
+      ]
+    }
+  }
+}

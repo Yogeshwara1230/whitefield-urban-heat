@@ -1,0 +1,1902 @@
+{
+  "best_model": "XGBoost",
+  "cv_strategy": "5-Fold Spatial Block Cross-Validation (grouped by contiguous geographic blocks)",
+  "target": "lst_celsius",
+  "sample_count": 1440,
+  "models": [
+    {
+      "model_name": "XGBoost",
+      "mae": 0.426,
+      "rmse": 0.546,
+      "r2": 0.9897,
+      "cv_folds": 5,
+      "cv_method": "5-Fold Spatial Block CV",
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "mae": 0.418,
+          "rmse": 0.538,
+          "r2": 0.9886
+        },
+        {
+          "fold": 2,
+          "mae": 0.315,
+          "rmse": 0.394,
+          "r2": 0.9942
+        },
+        {
+          "fold": 3,
+          "mae": 0.401,
+          "rmse": 0.502,
+          "r2": 0.9886
+        },
+        {
+          "fold": 4,
+          "mae": 0.559,
+          "rmse": 0.701,
+          "r2": 0.9877
+        },
+        {
+          "fold": 5,
+          "mae": 0.444,
+          "rmse": 0.558,
+          "r2": 0.9883
+        }
+      ],
+      "is_best": true
+    },
+    {
+      "model_name": "Linear Regression",
+      "mae": 0.5,
+      "rmse": 0.653,
+      "r2": 0.9852,
+      "cv_folds": 5,
+      "cv_method": "5-Fold Spatial Block CV",
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "mae": 0.415,
+          "rmse": 0.533,
+          "r2": 0.9888
+        },
+        {
+          "fold": 2,
+          "mae": 0.425,
+          "rmse": 0.525,
+          "r2": 0.9897
+        },
+        {
+          "fold": 3,
+          "mae": 0.434,
+          "rmse": 0.529,
+          "r2": 0.9873
+        },
+        {
+          "fold": 4,
+          "mae": 0.767,
+          "rmse": 0.98,
+          "r2": 0.976
+        },
+        {
+          "fold": 5,
+          "mae": 0.545,
+          "rmse": 0.687,
+          "r2": 0.9823
+        }
+      ],
+      "is_best": false
+    },
+    {
+      "model_name": "Random Forest",
+      "mae": 0.55,
+      "rmse": 0.717,
+      "r2": 0.9822,
+      "cv_folds": 5,
+      "cv_method": "5-Fold Spatial Block CV",
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "mae": 0.484,
+          "rmse": 0.661,
+          "r2": 0.9829
+        },
+        {
+          "fold": 2,
+          "mae": 0.391,
+          "rmse": 0.485,
+          "r2": 0.9912
+        },
+        {
+          "fold": 3,
+          "mae": 0.597,
+          "rmse": 0.686,
+          "r2": 0.9786
+        },
+        {
+          "fold": 4,
+          "mae": 0.814,
+          "rmse": 1.023,
+          "r2": 0.9739
+        },
+        {
+          "fold": 5,
+          "mae": 0.533,
+          "rmse": 0.677,
+          "r2": 0.9828
+        }
+      ],
+      "is_best": false
+    },
+    {
+      "model_name": "Decision Tree",
+      "mae": 0.85,
+      "rmse": 1.169,
+      "r2": 0.9525,
+      "cv_folds": 5,
+      "cv_method": "5-Fold Spatial Block CV",
+      "fold_metrics": [
+        {
+          "fold": 1,
+          "mae": 0.897,
+          "rmse": 1.381,
+          "r2": 0.9251
+        },
+        {
+          "fold": 2,
+          "mae": 0.638,
+          "rmse": 0.78,
+          "r2": 0.9772
+        },
+        {
+          "fold": 3,
+          "mae": 0.722,
+          "rmse": 0.873,
+          "r2": 0.9654
+        },
+        {
+          "fold": 4,
+          "mae": 1.132,
+          "rmse": 1.384,
+          "r2": 0.9522
+        },
+        {
+          "fold": 5,
+          "mae": 0.812,
+          "rmse": 1.05,
+          "r2": 0.9586
+        }
+      ],
+      "is_best": false
+    }
+  ],
+  "latest_scatter": [
+    {
+      "cell_id": "WF-R01-C01",
+      "actual_lst_c": 38.65,
+      "predicted_lst_c": 38.91,
+      "residual_c": -0.26
+    },
+    {
+      "cell_id": "WF-R01-C02",
+      "actual_lst_c": 39.1,
+      "predicted_lst_c": 38.77,
+      "residual_c": 0.33
+    },
+    {
+      "cell_id": "WF-R01-C03",
+      "actual_lst_c": 41.32,
+      "predicted_lst_c": 40.8,
+      "residual_c": 0.52
+    },
+    {
+      "cell_id": "WF-R01-C04",
+      "actual_lst_c": 40.67,
+      "predicted_lst_c": 40.04,
+      "residual_c": 0.63
+    },
+    {
+      "cell_id": "WF-R01-C05",
+      "actual_lst_c": 37.42,
+      "predicted_lst_c": 37.65,
+      "residual_c": -0.23
+    },
+    {
+      "cell_id": "WF-R01-C06",
+      "actual_lst_c": 36.46,
+      "predicted_lst_c": 37.02,
+      "residual_c": -0.56
+    },
+    {
+      "cell_id": "WF-R01-C07",
+      "actual_lst_c": 30.74,
+      "predicted_lst_c": 31.22,
+      "residual_c": -0.48
+    },
+    {
+      "cell_id": "WF-R01-C08",
+      "actual_lst_c": 30.03,
+      "predicted_lst_c": 30.93,
+      "residual_c": -0.9
+    },
+    {
+      "cell_id": "WF-R01-C09",
+      "actual_lst_c": 30.24,
+      "predicted_lst_c": 31.08,
+      "residual_c": -0.84
+    },
+    {
+      "cell_id": "WF-R01-C10",
+      "actual_lst_c": 37.96,
+      "predicted_lst_c": 38.03,
+      "residual_c": -0.07
+    },
+    {
+      "cell_id": "WF-R01-C11",
+      "actual_lst_c": 41.63,
+      "predicted_lst_c": 41.49,
+      "residual_c": 0.14
+    },
+    {
+      "cell_id": "WF-R01-C12",
+      "actual_lst_c": 40.88,
+      "predicted_lst_c": 39.64,
+      "residual_c": 1.24
+    },
+    {
+      "cell_id": "WF-R01-C13",
+      "actual_lst_c": 37.59,
+      "predicted_lst_c": 37.43,
+      "residual_c": 0.16
+    },
+    {
+      "cell_id": "WF-R01-C14",
+      "actual_lst_c": 37.53,
+      "predicted_lst_c": 36.74,
+      "residual_c": 0.79
+    },
+    {
+      "cell_id": "WF-R01-C15",
+      "actual_lst_c": 37.33,
+      "predicted_lst_c": 36.25,
+      "residual_c": 1.08
+    },
+    {
+      "cell_id": "WF-R01-C16",
+      "actual_lst_c": 37.19,
+      "predicted_lst_c": 36.64,
+      "residual_c": 0.55
+    },
+    {
+      "cell_id": "WF-R01-C17",
+      "actual_lst_c": 38.64,
+      "predicted_lst_c": 38.25,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R01-C18",
+      "actual_lst_c": 38.23,
+      "predicted_lst_c": 38.25,
+      "residual_c": -0.02
+    },
+    {
+      "cell_id": "WF-R02-C01",
+      "actual_lst_c": 40.89,
+      "predicted_lst_c": 40.01,
+      "residual_c": 0.88
+    },
+    {
+      "cell_id": "WF-R02-C02",
+      "actual_lst_c": 41.56,
+      "predicted_lst_c": 41.39,
+      "residual_c": 0.17
+    },
+    {
+      "cell_id": "WF-R02-C03",
+      "actual_lst_c": 42.76,
+      "predicted_lst_c": 42.53,
+      "residual_c": 0.23
+    },
+    {
+      "cell_id": "WF-R02-C04",
+      "actual_lst_c": 42.28,
+      "predicted_lst_c": 42.82,
+      "residual_c": -0.54
+    },
+    {
+      "cell_id": "WF-R02-C05",
+      "actual_lst_c": 42.16,
+      "predicted_lst_c": 42.16,
+      "residual_c": 0.0
+    },
+    {
+      "cell_id": "WF-R02-C06",
+      "actual_lst_c": 38.58,
+      "predicted_lst_c": 38.63,
+      "residual_c": -0.05
+    },
+    {
+      "cell_id": "WF-R02-C07",
+      "actual_lst_c": 35.54,
+      "predicted_lst_c": 35.01,
+      "residual_c": 0.53
+    },
+    {
+      "cell_id": "WF-R02-C08",
+      "actual_lst_c": 29.53,
+      "predicted_lst_c": 30.79,
+      "residual_c": -1.26
+    },
+    {
+      "cell_id": "WF-R02-C09",
+      "actual_lst_c": 29.67,
+      "predicted_lst_c": 30.76,
+      "residual_c": -1.09
+    },
+    {
+      "cell_id": "WF-R02-C10",
+      "actual_lst_c": 41.79,
+      "predicted_lst_c": 42.24,
+      "residual_c": -0.45
+    },
+    {
+      "cell_id": "WF-R02-C11",
+      "actual_lst_c": 45.04,
+      "predicted_lst_c": 44.32,
+      "residual_c": 0.72
+    },
+    {
+      "cell_id": "WF-R02-C12",
+      "actual_lst_c": 43.6,
+      "predicted_lst_c": 42.87,
+      "residual_c": 0.73
+    },
+    {
+      "cell_id": "WF-R02-C13",
+      "actual_lst_c": 40.68,
+      "predicted_lst_c": 39.79,
+      "residual_c": 0.89
+    },
+    {
+      "cell_id": "WF-R02-C14",
+      "actual_lst_c": 37.86,
+      "predicted_lst_c": 37.05,
+      "residual_c": 0.81
+    },
+    {
+      "cell_id": "WF-R02-C15",
+      "actual_lst_c": 36.53,
+      "predicted_lst_c": 36.25,
+      "residual_c": 0.28
+    },
+    {
+      "cell_id": "WF-R02-C16",
+      "actual_lst_c": 37.63,
+      "predicted_lst_c": 37.51,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R02-C17",
+      "actual_lst_c": 39.02,
+      "predicted_lst_c": 38.63,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R02-C18",
+      "actual_lst_c": 40.0,
+      "predicted_lst_c": 39.32,
+      "residual_c": 0.68
+    },
+    {
+      "cell_id": "WF-R03-C01",
+      "actual_lst_c": 40.34,
+      "predicted_lst_c": 39.85,
+      "residual_c": 0.49
+    },
+    {
+      "cell_id": "WF-R03-C02",
+      "actual_lst_c": 32.78,
+      "predicted_lst_c": 31.71,
+      "residual_c": 1.07
+    },
+    {
+      "cell_id": "WF-R03-C03",
+      "actual_lst_c": 43.58,
+      "predicted_lst_c": 43.22,
+      "residual_c": 0.36
+    },
+    {
+      "cell_id": "WF-R03-C04",
+      "actual_lst_c": 44.83,
+      "predicted_lst_c": 44.93,
+      "residual_c": -0.1
+    },
+    {
+      "cell_id": "WF-R03-C05",
+      "actual_lst_c": 43.41,
+      "predicted_lst_c": 42.62,
+      "residual_c": 0.79
+    },
+    {
+      "cell_id": "WF-R03-C06",
+      "actual_lst_c": 40.97,
+      "predicted_lst_c": 41.21,
+      "residual_c": -0.24
+    },
+    {
+      "cell_id": "WF-R03-C07",
+      "actual_lst_c": 38.54,
+      "predicted_lst_c": 37.89,
+      "residual_c": 0.65
+    },
+    {
+      "cell_id": "WF-R03-C08",
+      "actual_lst_c": 37.52,
+      "predicted_lst_c": 37.61,
+      "residual_c": -0.09
+    },
+    {
+      "cell_id": "WF-R03-C09",
+      "actual_lst_c": 40.45,
+      "predicted_lst_c": 40.86,
+      "residual_c": -0.41
+    },
+    {
+      "cell_id": "WF-R03-C10",
+      "actual_lst_c": 43.84,
+      "predicted_lst_c": 43.09,
+      "residual_c": 0.75
+    },
+    {
+      "cell_id": "WF-R03-C11",
+      "actual_lst_c": 45.5,
+      "predicted_lst_c": 45.15,
+      "residual_c": 0.35
+    },
+    {
+      "cell_id": "WF-R03-C12",
+      "actual_lst_c": 44.79,
+      "predicted_lst_c": 43.87,
+      "residual_c": 0.92
+    },
+    {
+      "cell_id": "WF-R03-C13",
+      "actual_lst_c": 41.41,
+      "predicted_lst_c": 41.53,
+      "residual_c": -0.12
+    },
+    {
+      "cell_id": "WF-R03-C14",
+      "actual_lst_c": 37.13,
+      "predicted_lst_c": 36.68,
+      "residual_c": 0.45
+    },
+    {
+      "cell_id": "WF-R03-C15",
+      "actual_lst_c": 36.97,
+      "predicted_lst_c": 36.77,
+      "residual_c": 0.2
+    },
+    {
+      "cell_id": "WF-R03-C16",
+      "actual_lst_c": 38.59,
+      "predicted_lst_c": 37.35,
+      "residual_c": 1.24
+    },
+    {
+      "cell_id": "WF-R03-C17",
+      "actual_lst_c": 37.74,
+      "predicted_lst_c": 37.28,
+      "residual_c": 0.46
+    },
+    {
+      "cell_id": "WF-R03-C18",
+      "actual_lst_c": 38.44,
+      "predicted_lst_c": 38.2,
+      "residual_c": 0.24
+    },
+    {
+      "cell_id": "WF-R04-C01",
+      "actual_lst_c": 39.29,
+      "predicted_lst_c": 39.45,
+      "residual_c": -0.16
+    },
+    {
+      "cell_id": "WF-R04-C02",
+      "actual_lst_c": 32.35,
+      "predicted_lst_c": 31.49,
+      "residual_c": 0.86
+    },
+    {
+      "cell_id": "WF-R04-C03",
+      "actual_lst_c": 42.32,
+      "predicted_lst_c": 42.56,
+      "residual_c": -0.24
+    },
+    {
+      "cell_id": "WF-R04-C04",
+      "actual_lst_c": 42.03,
+      "predicted_lst_c": 41.64,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R04-C05",
+      "actual_lst_c": 39.83,
+      "predicted_lst_c": 39.49,
+      "residual_c": 0.34
+    },
+    {
+      "cell_id": "WF-R04-C06",
+      "actual_lst_c": 40.89,
+      "predicted_lst_c": 40.95,
+      "residual_c": -0.06
+    },
+    {
+      "cell_id": "WF-R04-C07",
+      "actual_lst_c": 38.74,
+      "predicted_lst_c": 39.17,
+      "residual_c": -0.43
+    },
+    {
+      "cell_id": "WF-R04-C08",
+      "actual_lst_c": 37.89,
+      "predicted_lst_c": 37.39,
+      "residual_c": 0.5
+    },
+    {
+      "cell_id": "WF-R04-C09",
+      "actual_lst_c": 39.94,
+      "predicted_lst_c": 39.84,
+      "residual_c": 0.1
+    },
+    {
+      "cell_id": "WF-R04-C10",
+      "actual_lst_c": 43.02,
+      "predicted_lst_c": 42.91,
+      "residual_c": 0.11
+    },
+    {
+      "cell_id": "WF-R04-C11",
+      "actual_lst_c": 44.83,
+      "predicted_lst_c": 44.29,
+      "residual_c": 0.54
+    },
+    {
+      "cell_id": "WF-R04-C12",
+      "actual_lst_c": 44.33,
+      "predicted_lst_c": 43.52,
+      "residual_c": 0.81
+    },
+    {
+      "cell_id": "WF-R04-C13",
+      "actual_lst_c": 40.0,
+      "predicted_lst_c": 40.64,
+      "residual_c": -0.64
+    },
+    {
+      "cell_id": "WF-R04-C14",
+      "actual_lst_c": 37.0,
+      "predicted_lst_c": 36.61,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R04-C15",
+      "actual_lst_c": 37.64,
+      "predicted_lst_c": 36.71,
+      "residual_c": 0.93
+    },
+    {
+      "cell_id": "WF-R04-C16",
+      "actual_lst_c": 37.28,
+      "predicted_lst_c": 36.69,
+      "residual_c": 0.59
+    },
+    {
+      "cell_id": "WF-R04-C17",
+      "actual_lst_c": 37.14,
+      "predicted_lst_c": 36.91,
+      "residual_c": 0.23
+    },
+    {
+      "cell_id": "WF-R04-C18",
+      "actual_lst_c": 37.03,
+      "predicted_lst_c": 36.92,
+      "residual_c": 0.11
+    },
+    {
+      "cell_id": "WF-R05-C01",
+      "actual_lst_c": 38.72,
+      "predicted_lst_c": 38.42,
+      "residual_c": 0.3
+    },
+    {
+      "cell_id": "WF-R05-C02",
+      "actual_lst_c": 40.83,
+      "predicted_lst_c": 40.62,
+      "residual_c": 0.21
+    },
+    {
+      "cell_id": "WF-R05-C03",
+      "actual_lst_c": 40.6,
+      "predicted_lst_c": 41.09,
+      "residual_c": -0.49
+    },
+    {
+      "cell_id": "WF-R05-C04",
+      "actual_lst_c": 30.13,
+      "predicted_lst_c": 30.15,
+      "residual_c": -0.02
+    },
+    {
+      "cell_id": "WF-R05-C05",
+      "actual_lst_c": 37.78,
+      "predicted_lst_c": 38.44,
+      "residual_c": -0.66
+    },
+    {
+      "cell_id": "WF-R05-C06",
+      "actual_lst_c": 40.72,
+      "predicted_lst_c": 39.8,
+      "residual_c": 0.92
+    },
+    {
+      "cell_id": "WF-R05-C07",
+      "actual_lst_c": 40.56,
+      "predicted_lst_c": 40.5,
+      "residual_c": 0.06
+    },
+    {
+      "cell_id": "WF-R05-C08",
+      "actual_lst_c": 31.65,
+      "predicted_lst_c": 32.47,
+      "residual_c": -0.82
+    },
+    {
+      "cell_id": "WF-R05-C09",
+      "actual_lst_c": 36.98,
+      "predicted_lst_c": 37.55,
+      "residual_c": -0.57
+    },
+    {
+      "cell_id": "WF-R05-C10",
+      "actual_lst_c": 40.73,
+      "predicted_lst_c": 41.4,
+      "residual_c": -0.67
+    },
+    {
+      "cell_id": "WF-R05-C11",
+      "actual_lst_c": 41.7,
+      "predicted_lst_c": 42.05,
+      "residual_c": -0.35
+    },
+    {
+      "cell_id": "WF-R05-C12",
+      "actual_lst_c": 40.78,
+      "predicted_lst_c": 41.8,
+      "residual_c": -1.02
+    },
+    {
+      "cell_id": "WF-R05-C13",
+      "actual_lst_c": 38.1,
+      "predicted_lst_c": 37.51,
+      "residual_c": 0.59
+    },
+    {
+      "cell_id": "WF-R05-C14",
+      "actual_lst_c": 37.58,
+      "predicted_lst_c": 37.45,
+      "residual_c": 0.13
+    },
+    {
+      "cell_id": "WF-R05-C15",
+      "actual_lst_c": 36.7,
+      "predicted_lst_c": 36.67,
+      "residual_c": 0.03
+    },
+    {
+      "cell_id": "WF-R05-C16",
+      "actual_lst_c": 37.17,
+      "predicted_lst_c": 36.88,
+      "residual_c": 0.29
+    },
+    {
+      "cell_id": "WF-R05-C17",
+      "actual_lst_c": 37.6,
+      "predicted_lst_c": 37.37,
+      "residual_c": 0.23
+    },
+    {
+      "cell_id": "WF-R05-C18",
+      "actual_lst_c": 37.86,
+      "predicted_lst_c": 37.82,
+      "residual_c": 0.04
+    },
+    {
+      "cell_id": "WF-R06-C01",
+      "actual_lst_c": 38.9,
+      "predicted_lst_c": 39.36,
+      "residual_c": -0.46
+    },
+    {
+      "cell_id": "WF-R06-C02",
+      "actual_lst_c": 41.27,
+      "predicted_lst_c": 40.72,
+      "residual_c": 0.55
+    },
+    {
+      "cell_id": "WF-R06-C03",
+      "actual_lst_c": 41.26,
+      "predicted_lst_c": 41.01,
+      "residual_c": 0.25
+    },
+    {
+      "cell_id": "WF-R06-C04",
+      "actual_lst_c": 38.89,
+      "predicted_lst_c": 39.21,
+      "residual_c": -0.32
+    },
+    {
+      "cell_id": "WF-R06-C05",
+      "actual_lst_c": 38.07,
+      "predicted_lst_c": 39.03,
+      "residual_c": -0.96
+    },
+    {
+      "cell_id": "WF-R06-C06",
+      "actual_lst_c": 38.87,
+      "predicted_lst_c": 39.13,
+      "residual_c": -0.26
+    },
+    {
+      "cell_id": "WF-R06-C07",
+      "actual_lst_c": 39.92,
+      "predicted_lst_c": 39.71,
+      "residual_c": 0.21
+    },
+    {
+      "cell_id": "WF-R06-C08",
+      "actual_lst_c": 39.74,
+      "predicted_lst_c": 39.97,
+      "residual_c": -0.23
+    },
+    {
+      "cell_id": "WF-R06-C09",
+      "actual_lst_c": 40.45,
+      "predicted_lst_c": 40.46,
+      "residual_c": -0.01
+    },
+    {
+      "cell_id": "WF-R06-C10",
+      "actual_lst_c": 39.78,
+      "predicted_lst_c": 40.56,
+      "residual_c": -0.78
+    },
+    {
+      "cell_id": "WF-R06-C11",
+      "actual_lst_c": 39.06,
+      "predicted_lst_c": 38.36,
+      "residual_c": 0.7
+    },
+    {
+      "cell_id": "WF-R06-C12",
+      "actual_lst_c": 31.13,
+      "predicted_lst_c": 30.8,
+      "residual_c": 0.33
+    },
+    {
+      "cell_id": "WF-R06-C13",
+      "actual_lst_c": 38.45,
+      "predicted_lst_c": 38.34,
+      "residual_c": 0.11
+    },
+    {
+      "cell_id": "WF-R06-C14",
+      "actual_lst_c": 38.52,
+      "predicted_lst_c": 37.78,
+      "residual_c": 0.74
+    },
+    {
+      "cell_id": "WF-R06-C15",
+      "actual_lst_c": 37.13,
+      "predicted_lst_c": 37.01,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R06-C16",
+      "actual_lst_c": 37.17,
+      "predicted_lst_c": 37.24,
+      "residual_c": -0.07
+    },
+    {
+      "cell_id": "WF-R06-C17",
+      "actual_lst_c": 36.51,
+      "predicted_lst_c": 36.56,
+      "residual_c": -0.05
+    },
+    {
+      "cell_id": "WF-R06-C18",
+      "actual_lst_c": 37.24,
+      "predicted_lst_c": 37.29,
+      "residual_c": -0.05
+    },
+    {
+      "cell_id": "WF-R07-C01",
+      "actual_lst_c": 39.89,
+      "predicted_lst_c": 39.24,
+      "residual_c": 0.65
+    },
+    {
+      "cell_id": "WF-R07-C02",
+      "actual_lst_c": 40.92,
+      "predicted_lst_c": 40.96,
+      "residual_c": -0.04
+    },
+    {
+      "cell_id": "WF-R07-C03",
+      "actual_lst_c": 42.46,
+      "predicted_lst_c": 42.83,
+      "residual_c": -0.37
+    },
+    {
+      "cell_id": "WF-R07-C04",
+      "actual_lst_c": 42.31,
+      "predicted_lst_c": 42.39,
+      "residual_c": -0.08
+    },
+    {
+      "cell_id": "WF-R07-C05",
+      "actual_lst_c": 40.86,
+      "predicted_lst_c": 40.74,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R07-C06",
+      "actual_lst_c": 39.52,
+      "predicted_lst_c": 40.13,
+      "residual_c": -0.61
+    },
+    {
+      "cell_id": "WF-R07-C07",
+      "actual_lst_c": 41.74,
+      "predicted_lst_c": 41.75,
+      "residual_c": -0.01
+    },
+    {
+      "cell_id": "WF-R07-C08",
+      "actual_lst_c": 42.76,
+      "predicted_lst_c": 43.55,
+      "residual_c": -0.79
+    },
+    {
+      "cell_id": "WF-R07-C09",
+      "actual_lst_c": 42.13,
+      "predicted_lst_c": 42.63,
+      "residual_c": -0.5
+    },
+    {
+      "cell_id": "WF-R07-C10",
+      "actual_lst_c": 40.25,
+      "predicted_lst_c": 41.5,
+      "residual_c": -1.25
+    },
+    {
+      "cell_id": "WF-R07-C11",
+      "actual_lst_c": 42.22,
+      "predicted_lst_c": 42.12,
+      "residual_c": 0.1
+    },
+    {
+      "cell_id": "WF-R07-C12",
+      "actual_lst_c": 31.03,
+      "predicted_lst_c": 30.29,
+      "residual_c": 0.74
+    },
+    {
+      "cell_id": "WF-R07-C13",
+      "actual_lst_c": 40.41,
+      "predicted_lst_c": 40.96,
+      "residual_c": -0.55
+    },
+    {
+      "cell_id": "WF-R07-C14",
+      "actual_lst_c": 39.3,
+      "predicted_lst_c": 39.14,
+      "residual_c": 0.16
+    },
+    {
+      "cell_id": "WF-R07-C15",
+      "actual_lst_c": 37.91,
+      "predicted_lst_c": 37.89,
+      "residual_c": 0.02
+    },
+    {
+      "cell_id": "WF-R07-C16",
+      "actual_lst_c": 39.18,
+      "predicted_lst_c": 38.1,
+      "residual_c": 1.08
+    },
+    {
+      "cell_id": "WF-R07-C17",
+      "actual_lst_c": 37.94,
+      "predicted_lst_c": 37.98,
+      "residual_c": -0.04
+    },
+    {
+      "cell_id": "WF-R07-C18",
+      "actual_lst_c": 37.64,
+      "predicted_lst_c": 37.08,
+      "residual_c": 0.56
+    },
+    {
+      "cell_id": "WF-R08-C01",
+      "actual_lst_c": 41.77,
+      "predicted_lst_c": 41.01,
+      "residual_c": 0.76
+    },
+    {
+      "cell_id": "WF-R08-C02",
+      "actual_lst_c": 42.35,
+      "predicted_lst_c": 43.16,
+      "residual_c": -0.81
+    },
+    {
+      "cell_id": "WF-R08-C03",
+      "actual_lst_c": 43.58,
+      "predicted_lst_c": 44.29,
+      "residual_c": -0.71
+    },
+    {
+      "cell_id": "WF-R08-C04",
+      "actual_lst_c": 43.86,
+      "predicted_lst_c": 44.37,
+      "residual_c": -0.51
+    },
+    {
+      "cell_id": "WF-R08-C05",
+      "actual_lst_c": 42.3,
+      "predicted_lst_c": 42.99,
+      "residual_c": -0.69
+    },
+    {
+      "cell_id": "WF-R08-C06",
+      "actual_lst_c": 41.75,
+      "predicted_lst_c": 41.16,
+      "residual_c": 0.59
+    },
+    {
+      "cell_id": "WF-R08-C07",
+      "actual_lst_c": 43.75,
+      "predicted_lst_c": 44.0,
+      "residual_c": -0.25
+    },
+    {
+      "cell_id": "WF-R08-C08",
+      "actual_lst_c": 44.61,
+      "predicted_lst_c": 44.55,
+      "residual_c": 0.06
+    },
+    {
+      "cell_id": "WF-R08-C09",
+      "actual_lst_c": 42.95,
+      "predicted_lst_c": 43.68,
+      "residual_c": -0.73
+    },
+    {
+      "cell_id": "WF-R08-C10",
+      "actual_lst_c": 30.03,
+      "predicted_lst_c": 30.17,
+      "residual_c": -0.14
+    },
+    {
+      "cell_id": "WF-R08-C11",
+      "actual_lst_c": 44.75,
+      "predicted_lst_c": 44.05,
+      "residual_c": 0.7
+    },
+    {
+      "cell_id": "WF-R08-C12",
+      "actual_lst_c": 45.5,
+      "predicted_lst_c": 44.68,
+      "residual_c": 0.82
+    },
+    {
+      "cell_id": "WF-R08-C13",
+      "actual_lst_c": 45.35,
+      "predicted_lst_c": 44.86,
+      "residual_c": 0.49
+    },
+    {
+      "cell_id": "WF-R08-C14",
+      "actual_lst_c": 42.32,
+      "predicted_lst_c": 41.37,
+      "residual_c": 0.95
+    },
+    {
+      "cell_id": "WF-R08-C15",
+      "actual_lst_c": 37.95,
+      "predicted_lst_c": 37.23,
+      "residual_c": 0.72
+    },
+    {
+      "cell_id": "WF-R08-C16",
+      "actual_lst_c": 36.53,
+      "predicted_lst_c": 36.67,
+      "residual_c": -0.14
+    },
+    {
+      "cell_id": "WF-R08-C17",
+      "actual_lst_c": 36.34,
+      "predicted_lst_c": 36.61,
+      "residual_c": -0.27
+    },
+    {
+      "cell_id": "WF-R08-C18",
+      "actual_lst_c": 37.48,
+      "predicted_lst_c": 37.13,
+      "residual_c": 0.35
+    },
+    {
+      "cell_id": "WF-R09-C01",
+      "actual_lst_c": 41.56,
+      "predicted_lst_c": 41.37,
+      "residual_c": 0.19
+    },
+    {
+      "cell_id": "WF-R09-C02",
+      "actual_lst_c": 43.64,
+      "predicted_lst_c": 42.71,
+      "residual_c": 0.93
+    },
+    {
+      "cell_id": "WF-R09-C03",
+      "actual_lst_c": 45.47,
+      "predicted_lst_c": 44.63,
+      "residual_c": 0.84
+    },
+    {
+      "cell_id": "WF-R09-C04",
+      "actual_lst_c": 45.5,
+      "predicted_lst_c": 44.44,
+      "residual_c": 1.06
+    },
+    {
+      "cell_id": "WF-R09-C05",
+      "actual_lst_c": 45.5,
+      "predicted_lst_c": 44.36,
+      "residual_c": 1.14
+    },
+    {
+      "cell_id": "WF-R09-C06",
+      "actual_lst_c": 43.61,
+      "predicted_lst_c": 43.68,
+      "residual_c": -0.07
+    },
+    {
+      "cell_id": "WF-R09-C07",
+      "actual_lst_c": 44.03,
+      "predicted_lst_c": 44.29,
+      "residual_c": -0.26
+    },
+    {
+      "cell_id": "WF-R09-C08",
+      "actual_lst_c": 44.37,
+      "predicted_lst_c": 44.53,
+      "residual_c": -0.16
+    },
+    {
+      "cell_id": "WF-R09-C09",
+      "actual_lst_c": 43.48,
+      "predicted_lst_c": 43.41,
+      "residual_c": 0.07
+    },
+    {
+      "cell_id": "WF-R09-C10",
+      "actual_lst_c": 43.05,
+      "predicted_lst_c": 44.08,
+      "residual_c": -1.03
+    },
+    {
+      "cell_id": "WF-R09-C11",
+      "actual_lst_c": 44.52,
+      "predicted_lst_c": 44.69,
+      "residual_c": -0.17
+    },
+    {
+      "cell_id": "WF-R09-C12",
+      "actual_lst_c": 45.5,
+      "predicted_lst_c": 43.81,
+      "residual_c": 1.69
+    },
+    {
+      "cell_id": "WF-R09-C13",
+      "actual_lst_c": 43.29,
+      "predicted_lst_c": 42.37,
+      "residual_c": 0.92
+    },
+    {
+      "cell_id": "WF-R09-C14",
+      "actual_lst_c": 39.77,
+      "predicted_lst_c": 39.58,
+      "residual_c": 0.19
+    },
+    {
+      "cell_id": "WF-R09-C15",
+      "actual_lst_c": 36.73,
+      "predicted_lst_c": 37.29,
+      "residual_c": -0.56
+    },
+    {
+      "cell_id": "WF-R09-C16",
+      "actual_lst_c": 35.93,
+      "predicted_lst_c": 35.02,
+      "residual_c": 0.91
+    },
+    {
+      "cell_id": "WF-R09-C17",
+      "actual_lst_c": 36.5,
+      "predicted_lst_c": 36.45,
+      "residual_c": 0.05
+    },
+    {
+      "cell_id": "WF-R09-C18",
+      "actual_lst_c": 37.05,
+      "predicted_lst_c": 36.78,
+      "residual_c": 0.27
+    },
+    {
+      "cell_id": "WF-R10-C01",
+      "actual_lst_c": 43.17,
+      "predicted_lst_c": 41.93,
+      "residual_c": 1.24
+    },
+    {
+      "cell_id": "WF-R10-C02",
+      "actual_lst_c": 43.28,
+      "predicted_lst_c": 43.66,
+      "residual_c": -0.38
+    },
+    {
+      "cell_id": "WF-R10-C03",
+      "actual_lst_c": 44.58,
+      "predicted_lst_c": 44.03,
+      "residual_c": 0.55
+    },
+    {
+      "cell_id": "WF-R10-C04",
+      "actual_lst_c": 43.16,
+      "predicted_lst_c": 43.55,
+      "residual_c": -0.39
+    },
+    {
+      "cell_id": "WF-R10-C05",
+      "actual_lst_c": 43.91,
+      "predicted_lst_c": 43.52,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R10-C06",
+      "actual_lst_c": 43.15,
+      "predicted_lst_c": 42.59,
+      "residual_c": 0.56
+    },
+    {
+      "cell_id": "WF-R10-C07",
+      "actual_lst_c": 41.87,
+      "predicted_lst_c": 41.29,
+      "residual_c": 0.58
+    },
+    {
+      "cell_id": "WF-R10-C08",
+      "actual_lst_c": 42.18,
+      "predicted_lst_c": 42.16,
+      "residual_c": 0.02
+    },
+    {
+      "cell_id": "WF-R10-C09",
+      "actual_lst_c": 40.93,
+      "predicted_lst_c": 40.91,
+      "residual_c": 0.02
+    },
+    {
+      "cell_id": "WF-R10-C10",
+      "actual_lst_c": 40.59,
+      "predicted_lst_c": 40.27,
+      "residual_c": 0.32
+    },
+    {
+      "cell_id": "WF-R10-C11",
+      "actual_lst_c": 40.02,
+      "predicted_lst_c": 40.26,
+      "residual_c": -0.24
+    },
+    {
+      "cell_id": "WF-R10-C12",
+      "actual_lst_c": 40.95,
+      "predicted_lst_c": 41.07,
+      "residual_c": -0.12
+    },
+    {
+      "cell_id": "WF-R10-C13",
+      "actual_lst_c": 38.95,
+      "predicted_lst_c": 38.83,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R10-C14",
+      "actual_lst_c": 37.5,
+      "predicted_lst_c": 37.21,
+      "residual_c": 0.29
+    },
+    {
+      "cell_id": "WF-R10-C15",
+      "actual_lst_c": 36.74,
+      "predicted_lst_c": 36.94,
+      "residual_c": -0.2
+    },
+    {
+      "cell_id": "WF-R10-C16",
+      "actual_lst_c": 34.89,
+      "predicted_lst_c": 34.21,
+      "residual_c": 0.68
+    },
+    {
+      "cell_id": "WF-R10-C17",
+      "actual_lst_c": 35.9,
+      "predicted_lst_c": 36.05,
+      "residual_c": -0.15
+    },
+    {
+      "cell_id": "WF-R10-C18",
+      "actual_lst_c": 36.55,
+      "predicted_lst_c": 36.97,
+      "residual_c": -0.42
+    },
+    {
+      "cell_id": "WF-R11-C01",
+      "actual_lst_c": 41.19,
+      "predicted_lst_c": 41.09,
+      "residual_c": 0.1
+    },
+    {
+      "cell_id": "WF-R11-C02",
+      "actual_lst_c": 40.45,
+      "predicted_lst_c": 40.74,
+      "residual_c": -0.29
+    },
+    {
+      "cell_id": "WF-R11-C03",
+      "actual_lst_c": 40.91,
+      "predicted_lst_c": 41.06,
+      "residual_c": -0.15
+    },
+    {
+      "cell_id": "WF-R11-C04",
+      "actual_lst_c": 41.92,
+      "predicted_lst_c": 41.83,
+      "residual_c": 0.09
+    },
+    {
+      "cell_id": "WF-R11-C05",
+      "actual_lst_c": 41.23,
+      "predicted_lst_c": 40.94,
+      "residual_c": 0.29
+    },
+    {
+      "cell_id": "WF-R11-C06",
+      "actual_lst_c": 41.65,
+      "predicted_lst_c": 41.43,
+      "residual_c": 0.22
+    },
+    {
+      "cell_id": "WF-R11-C07",
+      "actual_lst_c": 39.63,
+      "predicted_lst_c": 39.45,
+      "residual_c": 0.18
+    },
+    {
+      "cell_id": "WF-R11-C08",
+      "actual_lst_c": 38.73,
+      "predicted_lst_c": 38.93,
+      "residual_c": -0.2
+    },
+    {
+      "cell_id": "WF-R11-C09",
+      "actual_lst_c": 37.39,
+      "predicted_lst_c": 37.81,
+      "residual_c": -0.42
+    },
+    {
+      "cell_id": "WF-R11-C10",
+      "actual_lst_c": 29.95,
+      "predicted_lst_c": 29.92,
+      "residual_c": 0.03
+    },
+    {
+      "cell_id": "WF-R11-C11",
+      "actual_lst_c": 37.54,
+      "predicted_lst_c": 37.34,
+      "residual_c": 0.2
+    },
+    {
+      "cell_id": "WF-R11-C12",
+      "actual_lst_c": 36.91,
+      "predicted_lst_c": 37.51,
+      "residual_c": -0.6
+    },
+    {
+      "cell_id": "WF-R11-C13",
+      "actual_lst_c": 38.61,
+      "predicted_lst_c": 38.23,
+      "residual_c": 0.38
+    },
+    {
+      "cell_id": "WF-R11-C14",
+      "actual_lst_c": 37.63,
+      "predicted_lst_c": 37.4,
+      "residual_c": 0.23
+    },
+    {
+      "cell_id": "WF-R11-C15",
+      "actual_lst_c": 35.44,
+      "predicted_lst_c": 36.2,
+      "residual_c": -0.76
+    },
+    {
+      "cell_id": "WF-R11-C16",
+      "actual_lst_c": 34.15,
+      "predicted_lst_c": 35.05,
+      "residual_c": -0.9
+    },
+    {
+      "cell_id": "WF-R11-C17",
+      "actual_lst_c": 36.23,
+      "predicted_lst_c": 36.59,
+      "residual_c": -0.36
+    },
+    {
+      "cell_id": "WF-R11-C18",
+      "actual_lst_c": 36.42,
+      "predicted_lst_c": 36.63,
+      "residual_c": -0.21
+    },
+    {
+      "cell_id": "WF-R12-C01",
+      "actual_lst_c": 39.04,
+      "predicted_lst_c": 39.16,
+      "residual_c": -0.12
+    },
+    {
+      "cell_id": "WF-R12-C02",
+      "actual_lst_c": 39.2,
+      "predicted_lst_c": 38.95,
+      "residual_c": 0.25
+    },
+    {
+      "cell_id": "WF-R12-C03",
+      "actual_lst_c": 39.47,
+      "predicted_lst_c": 39.67,
+      "residual_c": -0.2
+    },
+    {
+      "cell_id": "WF-R12-C04",
+      "actual_lst_c": 40.52,
+      "predicted_lst_c": 41.21,
+      "residual_c": -0.69
+    },
+    {
+      "cell_id": "WF-R12-C05",
+      "actual_lst_c": 40.48,
+      "predicted_lst_c": 40.96,
+      "residual_c": -0.48
+    },
+    {
+      "cell_id": "WF-R12-C06",
+      "actual_lst_c": 39.12,
+      "predicted_lst_c": 39.37,
+      "residual_c": -0.25
+    },
+    {
+      "cell_id": "WF-R12-C07",
+      "actual_lst_c": 37.9,
+      "predicted_lst_c": 38.21,
+      "residual_c": -0.31
+    },
+    {
+      "cell_id": "WF-R12-C08",
+      "actual_lst_c": 39.07,
+      "predicted_lst_c": 38.74,
+      "residual_c": 0.33
+    },
+    {
+      "cell_id": "WF-R12-C09",
+      "actual_lst_c": 37.19,
+      "predicted_lst_c": 37.8,
+      "residual_c": -0.61
+    },
+    {
+      "cell_id": "WF-R12-C10",
+      "actual_lst_c": 34.78,
+      "predicted_lst_c": 35.11,
+      "residual_c": -0.33
+    },
+    {
+      "cell_id": "WF-R12-C11",
+      "actual_lst_c": 36.36,
+      "predicted_lst_c": 36.83,
+      "residual_c": -0.47
+    },
+    {
+      "cell_id": "WF-R12-C12",
+      "actual_lst_c": 37.9,
+      "predicted_lst_c": 37.54,
+      "residual_c": 0.36
+    },
+    {
+      "cell_id": "WF-R12-C13",
+      "actual_lst_c": 37.83,
+      "predicted_lst_c": 37.27,
+      "residual_c": 0.56
+    },
+    {
+      "cell_id": "WF-R12-C14",
+      "actual_lst_c": 35.84,
+      "predicted_lst_c": 35.5,
+      "residual_c": 0.34
+    },
+    {
+      "cell_id": "WF-R12-C15",
+      "actual_lst_c": 35.69,
+      "predicted_lst_c": 34.97,
+      "residual_c": 0.72
+    },
+    {
+      "cell_id": "WF-R12-C16",
+      "actual_lst_c": 35.5,
+      "predicted_lst_c": 35.45,
+      "residual_c": 0.05
+    },
+    {
+      "cell_id": "WF-R12-C17",
+      "actual_lst_c": 36.85,
+      "predicted_lst_c": 36.56,
+      "residual_c": 0.29
+    },
+    {
+      "cell_id": "WF-R12-C18",
+      "actual_lst_c": 37.86,
+      "predicted_lst_c": 37.82,
+      "residual_c": 0.04
+    },
+    {
+      "cell_id": "WF-R13-C01",
+      "actual_lst_c": 38.51,
+      "predicted_lst_c": 38.34,
+      "residual_c": 0.17
+    },
+    {
+      "cell_id": "WF-R13-C02",
+      "actual_lst_c": 39.47,
+      "predicted_lst_c": 39.35,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R13-C03",
+      "actual_lst_c": 37.97,
+      "predicted_lst_c": 37.84,
+      "residual_c": 0.13
+    },
+    {
+      "cell_id": "WF-R13-C04",
+      "actual_lst_c": 37.79,
+      "predicted_lst_c": 37.97,
+      "residual_c": -0.18
+    },
+    {
+      "cell_id": "WF-R13-C05",
+      "actual_lst_c": 38.61,
+      "predicted_lst_c": 38.6,
+      "residual_c": 0.01
+    },
+    {
+      "cell_id": "WF-R13-C06",
+      "actual_lst_c": 38.34,
+      "predicted_lst_c": 39.11,
+      "residual_c": -0.77
+    },
+    {
+      "cell_id": "WF-R13-C07",
+      "actual_lst_c": 38.82,
+      "predicted_lst_c": 38.64,
+      "residual_c": 0.18
+    },
+    {
+      "cell_id": "WF-R13-C08",
+      "actual_lst_c": 37.93,
+      "predicted_lst_c": 38.17,
+      "residual_c": -0.24
+    },
+    {
+      "cell_id": "WF-R13-C09",
+      "actual_lst_c": 38.54,
+      "predicted_lst_c": 38.15,
+      "residual_c": 0.39
+    },
+    {
+      "cell_id": "WF-R13-C10",
+      "actual_lst_c": 38.01,
+      "predicted_lst_c": 37.66,
+      "residual_c": 0.35
+    },
+    {
+      "cell_id": "WF-R13-C11",
+      "actual_lst_c": 38.66,
+      "predicted_lst_c": 37.59,
+      "residual_c": 1.07
+    },
+    {
+      "cell_id": "WF-R13-C12",
+      "actual_lst_c": 38.2,
+      "predicted_lst_c": 36.95,
+      "residual_c": 1.25
+    },
+    {
+      "cell_id": "WF-R13-C13",
+      "actual_lst_c": 36.09,
+      "predicted_lst_c": 36.75,
+      "residual_c": -0.66
+    },
+    {
+      "cell_id": "WF-R13-C14",
+      "actual_lst_c": 36.76,
+      "predicted_lst_c": 36.28,
+      "residual_c": 0.48
+    },
+    {
+      "cell_id": "WF-R13-C15",
+      "actual_lst_c": 34.89,
+      "predicted_lst_c": 34.98,
+      "residual_c": -0.09
+    },
+    {
+      "cell_id": "WF-R13-C16",
+      "actual_lst_c": 35.51,
+      "predicted_lst_c": 36.19,
+      "residual_c": -0.68
+    },
+    {
+      "cell_id": "WF-R13-C17",
+      "actual_lst_c": 37.57,
+      "predicted_lst_c": 36.97,
+      "residual_c": 0.6
+    },
+    {
+      "cell_id": "WF-R13-C18",
+      "actual_lst_c": 38.16,
+      "predicted_lst_c": 37.95,
+      "residual_c": 0.21
+    },
+    {
+      "cell_id": "WF-R14-C01",
+      "actual_lst_c": 36.42,
+      "predicted_lst_c": 36.75,
+      "residual_c": -0.33
+    },
+    {
+      "cell_id": "WF-R14-C02",
+      "actual_lst_c": 36.92,
+      "predicted_lst_c": 37.6,
+      "residual_c": -0.68
+    },
+    {
+      "cell_id": "WF-R14-C03",
+      "actual_lst_c": 36.17,
+      "predicted_lst_c": 36.44,
+      "residual_c": -0.27
+    },
+    {
+      "cell_id": "WF-R14-C04",
+      "actual_lst_c": 37.3,
+      "predicted_lst_c": 37.72,
+      "residual_c": -0.42
+    },
+    {
+      "cell_id": "WF-R14-C05",
+      "actual_lst_c": 36.9,
+      "predicted_lst_c": 36.88,
+      "residual_c": 0.02
+    },
+    {
+      "cell_id": "WF-R14-C06",
+      "actual_lst_c": 37.16,
+      "predicted_lst_c": 37.63,
+      "residual_c": -0.47
+    },
+    {
+      "cell_id": "WF-R14-C07",
+      "actual_lst_c": 36.75,
+      "predicted_lst_c": 37.12,
+      "residual_c": -0.37
+    },
+    {
+      "cell_id": "WF-R14-C08",
+      "actual_lst_c": 37.36,
+      "predicted_lst_c": 37.07,
+      "residual_c": 0.29
+    },
+    {
+      "cell_id": "WF-R14-C09",
+      "actual_lst_c": 36.94,
+      "predicted_lst_c": 36.83,
+      "residual_c": 0.11
+    },
+    {
+      "cell_id": "WF-R14-C10",
+      "actual_lst_c": 36.35,
+      "predicted_lst_c": 36.75,
+      "residual_c": -0.4
+    },
+    {
+      "cell_id": "WF-R14-C11",
+      "actual_lst_c": 38.17,
+      "predicted_lst_c": 37.31,
+      "residual_c": 0.86
+    },
+    {
+      "cell_id": "WF-R14-C12",
+      "actual_lst_c": 35.91,
+      "predicted_lst_c": 36.35,
+      "residual_c": -0.44
+    },
+    {
+      "cell_id": "WF-R14-C13",
+      "actual_lst_c": 36.03,
+      "predicted_lst_c": 36.09,
+      "residual_c": -0.06
+    },
+    {
+      "cell_id": "WF-R14-C14",
+      "actual_lst_c": 37.91,
+      "predicted_lst_c": 36.76,
+      "residual_c": 1.15
+    },
+    {
+      "cell_id": "WF-R14-C15",
+      "actual_lst_c": 37.16,
+      "predicted_lst_c": 36.91,
+      "residual_c": 0.25
+    },
+    {
+      "cell_id": "WF-R14-C16",
+      "actual_lst_c": 35.57,
+      "predicted_lst_c": 35.23,
+      "residual_c": 0.34
+    },
+    {
+      "cell_id": "WF-R14-C17",
+      "actual_lst_c": 36.73,
+      "predicted_lst_c": 36.96,
+      "residual_c": -0.23
+    },
+    {
+      "cell_id": "WF-R14-C18",
+      "actual_lst_c": 37.18,
+      "predicted_lst_c": 37.22,
+      "residual_c": -0.04
+    },
+    {
+      "cell_id": "WF-R15-C01",
+      "actual_lst_c": 38.26,
+      "predicted_lst_c": 38.4,
+      "residual_c": -0.14
+    },
+    {
+      "cell_id": "WF-R15-C02",
+      "actual_lst_c": 36.36,
+      "predicted_lst_c": 36.67,
+      "residual_c": -0.31
+    },
+    {
+      "cell_id": "WF-R15-C03",
+      "actual_lst_c": 36.43,
+      "predicted_lst_c": 36.89,
+      "residual_c": -0.46
+    },
+    {
+      "cell_id": "WF-R15-C04",
+      "actual_lst_c": 37.62,
+      "predicted_lst_c": 37.5,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R15-C05",
+      "actual_lst_c": 37.39,
+      "predicted_lst_c": 37.38,
+      "residual_c": 0.01
+    },
+    {
+      "cell_id": "WF-R15-C06",
+      "actual_lst_c": 37.27,
+      "predicted_lst_c": 36.77,
+      "residual_c": 0.5
+    },
+    {
+      "cell_id": "WF-R15-C07",
+      "actual_lst_c": 36.91,
+      "predicted_lst_c": 36.94,
+      "residual_c": -0.03
+    },
+    {
+      "cell_id": "WF-R15-C08",
+      "actual_lst_c": 36.56,
+      "predicted_lst_c": 36.87,
+      "residual_c": -0.31
+    },
+    {
+      "cell_id": "WF-R15-C09",
+      "actual_lst_c": 36.86,
+      "predicted_lst_c": 37.04,
+      "residual_c": -0.18
+    },
+    {
+      "cell_id": "WF-R15-C10",
+      "actual_lst_c": 36.69,
+      "predicted_lst_c": 36.69,
+      "residual_c": -0.0
+    },
+    {
+      "cell_id": "WF-R15-C11",
+      "actual_lst_c": 36.4,
+      "predicted_lst_c": 36.89,
+      "residual_c": -0.49
+    },
+    {
+      "cell_id": "WF-R15-C12",
+      "actual_lst_c": 36.16,
+      "predicted_lst_c": 36.88,
+      "residual_c": -0.72
+    },
+    {
+      "cell_id": "WF-R15-C13",
+      "actual_lst_c": 36.88,
+      "predicted_lst_c": 36.76,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R15-C14",
+      "actual_lst_c": 38.03,
+      "predicted_lst_c": 37.16,
+      "residual_c": 0.87
+    },
+    {
+      "cell_id": "WF-R15-C15",
+      "actual_lst_c": 36.72,
+      "predicted_lst_c": 36.6,
+      "residual_c": 0.12
+    },
+    {
+      "cell_id": "WF-R15-C16",
+      "actual_lst_c": 36.55,
+      "predicted_lst_c": 36.71,
+      "residual_c": -0.16
+    },
+    {
+      "cell_id": "WF-R15-C17",
+      "actual_lst_c": 37.11,
+      "predicted_lst_c": 36.98,
+      "residual_c": 0.13
+    },
+    {
+      "cell_id": "WF-R15-C18",
+      "actual_lst_c": 37.48,
+      "predicted_lst_c": 37.12,
+      "residual_c": 0.36
+    },
+    {
+      "cell_id": "WF-R16-C01",
+      "actual_lst_c": 36.34,
+      "predicted_lst_c": 36.88,
+      "residual_c": -0.54
+    },
+    {
+      "cell_id": "WF-R16-C02",
+      "actual_lst_c": 36.93,
+      "predicted_lst_c": 37.5,
+      "residual_c": -0.57
+    },
+    {
+      "cell_id": "WF-R16-C03",
+      "actual_lst_c": 36.87,
+      "predicted_lst_c": 37.02,
+      "residual_c": -0.15
+    },
+    {
+      "cell_id": "WF-R16-C04",
+      "actual_lst_c": 38.2,
+      "predicted_lst_c": 37.94,
+      "residual_c": 0.26
+    },
+    {
+      "cell_id": "WF-R16-C05",
+      "actual_lst_c": 38.18,
+      "predicted_lst_c": 38.02,
+      "residual_c": 0.16
+    },
+    {
+      "cell_id": "WF-R16-C06",
+      "actual_lst_c": 36.87,
+      "predicted_lst_c": 37.41,
+      "residual_c": -0.54
+    },
+    {
+      "cell_id": "WF-R16-C07",
+      "actual_lst_c": 36.46,
+      "predicted_lst_c": 36.43,
+      "residual_c": 0.03
+    },
+    {
+      "cell_id": "WF-R16-C08",
+      "actual_lst_c": 35.83,
+      "predicted_lst_c": 36.4,
+      "residual_c": -0.57
+    },
+    {
+      "cell_id": "WF-R16-C09",
+      "actual_lst_c": 37.88,
+      "predicted_lst_c": 37.77,
+      "residual_c": 0.11
+    },
+    {
+      "cell_id": "WF-R16-C10",
+      "actual_lst_c": 36.76,
+      "predicted_lst_c": 37.25,
+      "residual_c": -0.49
+    },
+    {
+      "cell_id": "WF-R16-C11",
+      "actual_lst_c": 36.93,
+      "predicted_lst_c": 37.11,
+      "residual_c": -0.18
+    },
+    {
+      "cell_id": "WF-R16-C12",
+      "actual_lst_c": 35.65,
+      "predicted_lst_c": 36.28,
+      "residual_c": -0.63
+    },
+    {
+      "cell_id": "WF-R16-C13",
+      "actual_lst_c": 37.95,
+      "predicted_lst_c": 37.85,
+      "residual_c": 0.1
+    },
+    {
+      "cell_id": "WF-R16-C14",
+      "actual_lst_c": 37.84,
+      "predicted_lst_c": 37.22,
+      "residual_c": 0.62
+    },
+    {
+      "cell_id": "WF-R16-C15",
+      "actual_lst_c": 36.75,
+      "predicted_lst_c": 36.48,
+      "residual_c": 0.27
+    },
+    {
+      "cell_id": "WF-R16-C16",
+      "actual_lst_c": 36.62,
+      "predicted_lst_c": 36.8,
+      "residual_c": -0.18
+    },
+    {
+      "cell_id": "WF-R16-C17",
+      "actual_lst_c": 36.84,
+      "predicted_lst_c": 36.88,
+      "residual_c": -0.04
+    },
+    {
+      "cell_id": "WF-R16-C18",
+      "actual_lst_c": 37.25,
+      "predicted_lst_c": 37.39,
+      "residual_c": -0.14
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whitefield Urban Heat Observatory &amp; Decision-Support Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">WF</div>
+        <div>
+          <div class="brand-title">Whitefield UHI</div>
+          <div class="brand-sub">Heat Decision &amp; Policy Portal</div>
+        </div>
+      </div>
+
+      <nav class="nav-groups" id="navMenu">
+        <div class="nav-group-label">Spatial Intelligence</div>
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-num">01</span><span>Home / Overview</span>
+        </button>
+        <button class="nav-item" data-page="heatmap">
+          <span class="nav-num">02</span><span>Heat Map (500 m)</span>
+        </button>
+        <button class="nav-item" data-page="hotspots">
+          <span class="nav-num">03</span><span>Hotspot Analysis (Gi*)</span>
+        </button>
+
+        <div class="nav-group-label">ML, Explainability &amp; Validation</div>
+        <button class="nav-item" data-page="shap" data-requires-role="planner">
+          <span class="nav-num">04</span><span>Heat Drivers (SHAP)</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="models" data-requires-role="planner">
+          <span class="nav-num">05</span><span>Model Comparison</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="validation">
+          <span class="nav-num">06</span><span>Validation</span>
+        </button>
+
+        <div class="nav-group-label">Regulation, Planning &amp; Alerts</div>
+        <button class="nav-item" data-page="priority" data-requires-role="planner">
+          <span class="nav-num">07</span><span>Priority &amp; Mitigation</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="regulation" data-requires-role="planner">
+          <span class="nav-num">08</span><span>Regulation Map</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="whatif" data-requires-role="planner">
+          <span class="nav-num">09</span><span>Project Impact Check</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="compliance" data-requires-role="planner">
+          <span class="nav-num">10</span><span>Compliance Monitor</span>
+          <span class="lock-tag" title="Planner / Gov">PG</span>
+        </button>
+        <button class="nav-item" data-page="alerts">
+          <span class="nav-num">11</span><span>Heat Alerts</span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <span class="nav-num">12</span><span>About &amp; Limits</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="extent-pill">77.70°E–77.78°E • 12.95°N–13.02°N</div>
+        <div class="provenance-tag" id="provenanceBadge">Loading provenance…</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-heading" id="pageHeading">Home / Overview</h1>
+            <p class="page-subheading" id="pageSubheading">Whitefield, East Bengaluru — 500 m × 500 m Urban Heat Decision-Support</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control-group">
+            <label for="seasonSelect">Season</label>
+            <select id="seasonSelect" class="select-ctrl"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="roleSelect">Access Role</label>
+            <select id="roleSelect" class="select-ctrl role-select">
+              <option value="government">Government Official</option>
+              <option value="planner">Urban Planner</option>
+              <option value="public">Public Citizen</option>
+            </select>
+          </div>
+
+          <div class="export-actions">
+            <button class="btn btn-outline btn-sm" id="btnExportCsv" title="Download CSV">CSV</button>
+            <button class="btn btn-outline btn-sm" id="btnExportGeojson" title="Download GeoJSON">GeoJSON</button>
+            <button class="btn btn-primary btn-sm" id="btnExportPdf" title="Download Planning Committee PDF">Committee PDF</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Advisory / Screening Banner -->
+      <div class="screening-banner" id="screeningBanner">
+        <strong>Screening Notice:</strong> Regulation zones &amp; thresholds are <em>proposals</em> for 500 m zone-level screening—not plot-level legal enforcement or a replacement for statutory BBMP/BDA bye-laws.
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <main class="content-area" id="contentArea">
+        <!-- Page 1: Overview -->
+        <section class="page-view active" id="page-overview"></section>
+        <!-- Page 2: Heat Map -->
+        <section class="page-view" id="page-heatmap"></section>
+        <!-- Page 3: Hotspots -->
+        <section class="page-view" id="page-hotspots"></section>
+        <!-- Page 4: SHAP Drivers -->
+        <section class="page-view" id="page-shap"></section>
+        <!-- Page 5: Model Comparison -->
+        <section class="page-view" id="page-models"></section>
+        <!-- Page 6: Validation -->
+        <section class="page-view" id="page-validation"></section>
+        <!-- Page 7: Priority & Mitigation -->
+        <section class="page-view" id="page-priority"></section>
+        <!-- Page 8: Regulation Map -->
+        <section class="page-view" id="page-regulation"></section>
+        <!-- Page 9: Project Impact Check -->
+        <section class="page-view" id="page-whatif"></section>
+        <!-- Page 10: Compliance Monitor -->
+        <section class="page-view" id="page-compliance"></section>
+        <!-- Page 11: Heat Alerts -->
+        <section class="page-view" id="page-alerts"></section>
+        <!-- Page 12: About -->
+        <section class="page-view" id="page-about"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/map_layers.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

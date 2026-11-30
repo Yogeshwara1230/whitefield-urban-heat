@@ -1,0 +1,1519 @@
+{
+  "sample_size": 1440,
+  "comparisons": [
+    {
+      "reference": "MODIS MOD11A2 (1 km LST)",
+      "column": "modis_lst_c",
+      "mae_c": 0.64,
+      "rmse_c": 0.77,
+      "r2": 0.9793,
+      "pearson_r": 0.9948,
+      "mean_bias_sat_minus_ref_c": 0.55,
+      "note": "1 km spatial smoothing dampens localized 30m urban rooftop peaks by ~0.6\u00b0C."
+    },
+    {
+      "reference": "Copernicus ERA5-Land (Skin Temp)",
+      "column": "era5_skin_temp_c",
+      "mae_c": 1.68,
+      "rmse_c": 2.18,
+      "r2": 0.7654,
+      "pearson_r": 0.9171,
+      "mean_bias_sat_minus_ref_c": -0.03,
+      "note": "9 km reanalysis grid smooths intra-urban impervious contrast across East Bengaluru."
+    },
+    {
+      "reference": "IMD / KSNDMC (2m Air Temp)",
+      "column": "imd_station_air_c",
+      "mae_c": 2.33,
+      "rmse_c": 3.08,
+      "r2": 0.5005,
+      "pearson_r": 0.8837,
+      "mean_bias_sat_minus_ref_c": 1.74,
+      "note": "Daytime surface skin LST is physically 2\u20136\u00b0C warmer than 2m sheltered air temperature."
+    }
+  ],
+  "seasonal_series": [
+    {
+      "obs_date": "2023-04-12",
+      "season_label": "Summer 2023",
+      "landsat_mean_c": 35.64,
+      "modis_mean_c": 35.08,
+      "era5_mean_c": 35.81,
+      "imd_air_mean_c": 34.1
+    },
+    {
+      "obs_date": "2023-12-18",
+      "season_label": "Winter 2023",
+      "landsat_mean_c": 28.36,
+      "modis_mean_c": 27.85,
+      "era5_mean_c": 28.46,
+      "imd_air_mean_c": 26.75
+    },
+    {
+      "obs_date": "2024-04-14",
+      "season_label": "Summer 2024 (Heatwave)",
+      "landsat_mean_c": 39.41,
+      "modis_mean_c": 38.85,
+      "era5_mean_c": 39.38,
+      "imd_air_mean_c": 37.56
+    },
+    {
+      "obs_date": "2024-11-22",
+      "season_label": "Post-Monsoon 2024",
+      "landsat_mean_c": 30.6,
+      "modis_mean_c": 30.05,
+      "era5_mean_c": 30.64,
+      "imd_air_mean_c": 28.88
+    },
+    {
+      "obs_date": "2025-04-10",
+      "season_label": "Summer 2025 (Latest)",
+      "landsat_mean_c": 38.83,
+      "modis_mean_c": 38.27,
+      "era5_mean_c": 38.68,
+      "imd_air_mean_c": 36.84
+    }
+  ],
+  "scatter": [
+    {
+      "cell_id": "WF-R14-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.33,
+      "modis_lst_c": 25.8,
+      "era5_skin_temp_c": 28.01,
+      "imd_station_air_c": 26.35
+    },
+    {
+      "cell_id": "WF-R07-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 32.47,
+      "modis_lst_c": 31.35,
+      "era5_skin_temp_c": 29.63,
+      "imd_station_air_c": 27.57
+    },
+    {
+      "cell_id": "WF-R04-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 39.83,
+      "modis_lst_c": 38.8,
+      "era5_skin_temp_c": 38.22,
+      "imd_station_air_c": 36.82
+    },
+    {
+      "cell_id": "WF-R12-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.83,
+      "modis_lst_c": 37.53,
+      "era5_skin_temp_c": 38.22,
+      "imd_station_air_c": 36.36
+    },
+    {
+      "cell_id": "WF-R07-C07",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.74,
+      "modis_lst_c": 41.81,
+      "era5_skin_temp_c": 40.8,
+      "imd_station_air_c": 37.65
+    },
+    {
+      "cell_id": "WF-R07-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.86,
+      "modis_lst_c": 40.98,
+      "era5_skin_temp_c": 40.56,
+      "imd_station_air_c": 37.44
+    },
+    {
+      "cell_id": "WF-R15-C08",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.34,
+      "modis_lst_c": 25.21,
+      "era5_skin_temp_c": 28.13,
+      "imd_station_air_c": 26.23
+    },
+    {
+      "cell_id": "WF-R02-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 32.49,
+      "modis_lst_c": 32.04,
+      "era5_skin_temp_c": 29.29,
+      "imd_station_air_c": 28.14
+    },
+    {
+      "cell_id": "WF-R05-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.72,
+      "modis_lst_c": 30.74,
+      "era5_skin_temp_c": 29.74,
+      "imd_station_air_c": 27.54
+    },
+    {
+      "cell_id": "WF-R06-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.26,
+      "modis_lst_c": 40.1,
+      "era5_skin_temp_c": 39.54,
+      "imd_station_air_c": 37.73
+    },
+    {
+      "cell_id": "WF-R11-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.91,
+      "modis_lst_c": 41.59,
+      "era5_skin_temp_c": 38.61,
+      "imd_station_air_c": 37.13
+    },
+    {
+      "cell_id": "WF-R09-C16",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.93,
+      "modis_lst_c": 35.13,
+      "era5_skin_temp_c": 37.61,
+      "imd_station_air_c": 36.73
+    },
+    {
+      "cell_id": "WF-R16-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.92,
+      "modis_lst_c": 25.03,
+      "era5_skin_temp_c": 28.29,
+      "imd_station_air_c": 26.28
+    },
+    {
+      "cell_id": "WF-R04-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.64,
+      "modis_lst_c": 37.66,
+      "era5_skin_temp_c": 37.67,
+      "imd_station_air_c": 36.84
+    },
+    {
+      "cell_id": "WF-R14-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.03,
+      "modis_lst_c": 36.03,
+      "era5_skin_temp_c": 37.29,
+      "imd_station_air_c": 36.65
+    },
+    {
+      "cell_id": "WF-R10-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 31.6,
+      "modis_lst_c": 30.25,
+      "era5_skin_temp_c": 29.48,
+      "imd_station_air_c": 27.44
+    },
+    {
+      "cell_id": "WF-R15-C14",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.15,
+      "modis_lst_c": 27.38,
+      "era5_skin_temp_c": 28.7,
+      "imd_station_air_c": 26.63
+    },
+    {
+      "cell_id": "WF-R04-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 22.87,
+      "modis_lst_c": 22.26,
+      "era5_skin_temp_c": 26.16,
+      "imd_station_air_c": 25.54
+    },
+    {
+      "cell_id": "WF-R14-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.17,
+      "modis_lst_c": 35.64,
+      "era5_skin_temp_c": 37.05,
+      "imd_station_air_c": 36.26
+    },
+    {
+      "cell_id": "WF-R09-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 32.94,
+      "modis_lst_c": 31.4,
+      "era5_skin_temp_c": 30.38,
+      "imd_station_air_c": 28.73
+    },
+    {
+      "cell_id": "WF-R16-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.83,
+      "modis_lst_c": 35.54,
+      "era5_skin_temp_c": 37.56,
+      "imd_station_air_c": 35.77
+    },
+    {
+      "cell_id": "WF-R06-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.56,
+      "modis_lst_c": 27.72,
+      "era5_skin_temp_c": 28.92,
+      "imd_station_air_c": 26.52
+    },
+    {
+      "cell_id": "WF-R07-C10",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.25,
+      "modis_lst_c": 39.95,
+      "era5_skin_temp_c": 40.15,
+      "imd_station_air_c": 37.75
+    },
+    {
+      "cell_id": "WF-R13-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.97,
+      "modis_lst_c": 24.72,
+      "era5_skin_temp_c": 27.03,
+      "imd_station_air_c": 26.47
+    },
+    {
+      "cell_id": "WF-R13-C11",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.66,
+      "modis_lst_c": 37.74,
+      "era5_skin_temp_c": 37.87,
+      "imd_station_air_c": 37.22
+    },
+    {
+      "cell_id": "WF-R10-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.14,
+      "modis_lst_c": 24.46,
+      "era5_skin_temp_c": 26.42,
+      "imd_station_air_c": 27.18
+    },
+    {
+      "cell_id": "WF-R14-C14",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.67,
+      "modis_lst_c": 26.96,
+      "era5_skin_temp_c": 27.9,
+      "imd_station_air_c": 26.96
+    },
+    {
+      "cell_id": "WF-R08-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 45.5,
+      "modis_lst_c": 44.79,
+      "era5_skin_temp_c": 41.16,
+      "imd_station_air_c": 38.02
+    },
+    {
+      "cell_id": "WF-R15-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.48,
+      "modis_lst_c": 26.47,
+      "era5_skin_temp_c": 27.46,
+      "imd_station_air_c": 26.1
+    },
+    {
+      "cell_id": "WF-R05-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.19,
+      "modis_lst_c": 29.27,
+      "era5_skin_temp_c": 28.49,
+      "imd_station_air_c": 26.56
+    },
+    {
+      "cell_id": "WF-R16-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.87,
+      "modis_lst_c": 36.67,
+      "era5_skin_temp_c": 37.8,
+      "imd_station_air_c": 36.48
+    },
+    {
+      "cell_id": "WF-R13-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.09,
+      "modis_lst_c": 35.16,
+      "era5_skin_temp_c": 37.25,
+      "imd_station_air_c": 36.06
+    },
+    {
+      "cell_id": "WF-R09-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 45.5,
+      "modis_lst_c": 45.26,
+      "era5_skin_temp_c": 40.47,
+      "imd_station_air_c": 38.36
+    },
+    {
+      "cell_id": "WF-R14-C18",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.18,
+      "modis_lst_c": 36.78,
+      "era5_skin_temp_c": 38.02,
+      "imd_station_air_c": 36.7
+    },
+    {
+      "cell_id": "WF-R13-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.51,
+      "modis_lst_c": 27.42,
+      "era5_skin_temp_c": 27.79,
+      "imd_station_air_c": 26.38
+    },
+    {
+      "cell_id": "WF-R05-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.02,
+      "modis_lst_c": 27.65,
+      "era5_skin_temp_c": 28.42,
+      "imd_station_air_c": 27.48
+    },
+    {
+      "cell_id": "WF-R01-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.98,
+      "modis_lst_c": 30.32,
+      "era5_skin_temp_c": 29.38,
+      "imd_station_air_c": 27.25
+    },
+    {
+      "cell_id": "WF-R05-C07",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.78,
+      "modis_lst_c": 29.01,
+      "era5_skin_temp_c": 29.27,
+      "imd_station_air_c": 27.12
+    },
+    {
+      "cell_id": "WF-R01-C07",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 22.0,
+      "modis_lst_c": 22.13,
+      "era5_skin_temp_c": 26.32,
+      "imd_station_air_c": 26.0
+    },
+    {
+      "cell_id": "WF-R16-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.75,
+      "modis_lst_c": 35.72,
+      "era5_skin_temp_c": 38.85,
+      "imd_station_air_c": 36.19
+    },
+    {
+      "cell_id": "WF-R15-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.56,
+      "modis_lst_c": 35.8,
+      "era5_skin_temp_c": 37.75,
+      "imd_station_air_c": 36.76
+    },
+    {
+      "cell_id": "WF-R10-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 31.72,
+      "modis_lst_c": 30.85,
+      "era5_skin_temp_c": 29.41,
+      "imd_station_air_c": 27.82
+    },
+    {
+      "cell_id": "WF-R06-C06",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.87,
+      "modis_lst_c": 37.29,
+      "era5_skin_temp_c": 38.73,
+      "imd_station_air_c": 36.11
+    },
+    {
+      "cell_id": "WF-R03-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.97,
+      "modis_lst_c": 37.04,
+      "era5_skin_temp_c": 38.65,
+      "imd_station_air_c": 36.04
+    },
+    {
+      "cell_id": "WF-R10-C04",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 31.59,
+      "modis_lst_c": 31.47,
+      "era5_skin_temp_c": 29.68,
+      "imd_station_air_c": 27.41
+    },
+    {
+      "cell_id": "WF-R07-C03",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 32.21,
+      "modis_lst_c": 31.91,
+      "era5_skin_temp_c": 29.31,
+      "imd_station_air_c": 27.47
+    },
+    {
+      "cell_id": "WF-R12-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.58,
+      "modis_lst_c": 27.8,
+      "era5_skin_temp_c": 27.05,
+      "imd_station_air_c": 26.63
+    },
+    {
+      "cell_id": "WF-R11-C16",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 24.03,
+      "modis_lst_c": 23.39,
+      "era5_skin_temp_c": 27.17,
+      "imd_station_air_c": 25.89
+    },
+    {
+      "cell_id": "WF-R04-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.78,
+      "modis_lst_c": 26.68,
+      "era5_skin_temp_c": 27.92,
+      "imd_station_air_c": 27.19
+    },
+    {
+      "cell_id": "WF-R16-C14",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.84,
+      "modis_lst_c": 37.41,
+      "era5_skin_temp_c": 39.63,
+      "imd_station_air_c": 36.63
+    },
+    {
+      "cell_id": "WF-R01-C04",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.67,
+      "modis_lst_c": 40.32,
+      "era5_skin_temp_c": 39.06,
+      "imd_station_air_c": 37.1
+    },
+    {
+      "cell_id": "WF-R02-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.68,
+      "modis_lst_c": 39.52,
+      "era5_skin_temp_c": 39.58,
+      "imd_station_air_c": 36.84
+    },
+    {
+      "cell_id": "WF-R08-C01",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.77,
+      "modis_lst_c": 41.65,
+      "era5_skin_temp_c": 38.44,
+      "imd_station_air_c": 37.31
+    },
+    {
+      "cell_id": "WF-R02-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.51,
+      "modis_lst_c": 28.13,
+      "era5_skin_temp_c": 29.28,
+      "imd_station_air_c": 26.61
+    },
+    {
+      "cell_id": "WF-R14-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.51,
+      "modis_lst_c": 27.61,
+      "era5_skin_temp_c": 27.44,
+      "imd_station_air_c": 26.44
+    },
+    {
+      "cell_id": "WF-R15-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.88,
+      "modis_lst_c": 36.06,
+      "era5_skin_temp_c": 37.24,
+      "imd_station_air_c": 36.21
+    },
+    {
+      "cell_id": "WF-R06-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.56,
+      "modis_lst_c": 25.43,
+      "era5_skin_temp_c": 28.3,
+      "imd_station_air_c": 26.66
+    },
+    {
+      "cell_id": "WF-R07-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 42.76,
+      "modis_lst_c": 42.16,
+      "era5_skin_temp_c": 39.4,
+      "imd_station_air_c": 37.31
+    },
+    {
+      "cell_id": "WF-R11-C03",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.67,
+      "modis_lst_c": 29.07,
+      "era5_skin_temp_c": 29.77,
+      "imd_station_air_c": 26.14
+    },
+    {
+      "cell_id": "WF-R05-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.94,
+      "modis_lst_c": 29.5,
+      "era5_skin_temp_c": 29.32,
+      "imd_station_air_c": 27.16
+    },
+    {
+      "cell_id": "WF-R03-C04",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 35.09,
+      "modis_lst_c": 34.93,
+      "era5_skin_temp_c": 30.83,
+      "imd_station_air_c": 27.38
+    },
+    {
+      "cell_id": "WF-R05-C08",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 22.0,
+      "modis_lst_c": 21.71,
+      "era5_skin_temp_c": 25.61,
+      "imd_station_air_c": 26.09
+    },
+    {
+      "cell_id": "WF-R05-C04",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 30.13,
+      "modis_lst_c": 29.25,
+      "era5_skin_temp_c": 36.9,
+      "imd_station_air_c": 35.42
+    },
+    {
+      "cell_id": "WF-R01-C03",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.78,
+      "modis_lst_c": 31.52,
+      "era5_skin_temp_c": 28.59,
+      "imd_station_air_c": 26.37
+    },
+    {
+      "cell_id": "WF-R05-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.32,
+      "modis_lst_c": 26.72,
+      "era5_skin_temp_c": 28.52,
+      "imd_station_air_c": 26.78
+    },
+    {
+      "cell_id": "WF-R09-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 44.37,
+      "modis_lst_c": 43.81,
+      "era5_skin_temp_c": 40.82,
+      "imd_station_air_c": 38.64
+    },
+    {
+      "cell_id": "WF-R09-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 34.56,
+      "modis_lst_c": 34.29,
+      "era5_skin_temp_c": 30.39,
+      "imd_station_air_c": 27.73
+    },
+    {
+      "cell_id": "WF-R09-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 33.26,
+      "modis_lst_c": 32.0,
+      "era5_skin_temp_c": 30.35,
+      "imd_station_air_c": 28.72
+    },
+    {
+      "cell_id": "WF-R08-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 44.61,
+      "modis_lst_c": 44.51,
+      "era5_skin_temp_c": 39.71,
+      "imd_station_air_c": 37.73
+    },
+    {
+      "cell_id": "WF-R16-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.18,
+      "modis_lst_c": 38.21,
+      "era5_skin_temp_c": 37.82,
+      "imd_station_air_c": 36.73
+    },
+    {
+      "cell_id": "WF-R11-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.23,
+      "modis_lst_c": 39.74,
+      "era5_skin_temp_c": 38.55,
+      "imd_station_air_c": 37.0
+    },
+    {
+      "cell_id": "WF-R03-C09",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.45,
+      "modis_lst_c": 39.56,
+      "era5_skin_temp_c": 39.15,
+      "imd_station_air_c": 37.36
+    },
+    {
+      "cell_id": "WF-R01-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.87,
+      "modis_lst_c": 30.01,
+      "era5_skin_temp_c": 27.85,
+      "imd_station_air_c": 27.08
+    },
+    {
+      "cell_id": "WF-R05-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.44,
+      "modis_lst_c": 26.41,
+      "era5_skin_temp_c": 28.26,
+      "imd_station_air_c": 26.07
+    },
+    {
+      "cell_id": "WF-R11-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.16,
+      "modis_lst_c": 29.62,
+      "era5_skin_temp_c": 30.04,
+      "imd_station_air_c": 27.1
+    },
+    {
+      "cell_id": "WF-R02-C04",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 42.28,
+      "modis_lst_c": 40.56,
+      "era5_skin_temp_c": 40.43,
+      "imd_station_air_c": 37.36
+    },
+    {
+      "cell_id": "WF-R01-C02",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 39.1,
+      "modis_lst_c": 38.38,
+      "era5_skin_temp_c": 38.96,
+      "imd_station_air_c": 37.07
+    },
+    {
+      "cell_id": "WF-R12-C14",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.18,
+      "modis_lst_c": 25.43,
+      "era5_skin_temp_c": 27.73,
+      "imd_station_air_c": 25.81
+    },
+    {
+      "cell_id": "WF-R15-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.11,
+      "modis_lst_c": 26.15,
+      "era5_skin_temp_c": 26.93,
+      "imd_station_air_c": 26.66
+    },
+    {
+      "cell_id": "WF-R05-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.05,
+      "modis_lst_c": 26.22,
+      "era5_skin_temp_c": 28.34,
+      "imd_station_air_c": 25.34
+    },
+    {
+      "cell_id": "WF-R08-C07",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 34.06,
+      "modis_lst_c": 34.45,
+      "era5_skin_temp_c": 30.61,
+      "imd_station_air_c": 27.6
+    },
+    {
+      "cell_id": "WF-R07-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 31.03,
+      "modis_lst_c": 30.06,
+      "era5_skin_temp_c": 36.77,
+      "imd_station_air_c": 35.69
+    },
+    {
+      "cell_id": "WF-R11-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.78,
+      "modis_lst_c": 28.66,
+      "era5_skin_temp_c": 28.27,
+      "imd_station_air_c": 26.73
+    },
+    {
+      "cell_id": "WF-R16-C07",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.46,
+      "modis_lst_c": 36.28,
+      "era5_skin_temp_c": 38.86,
+      "imd_station_air_c": 36.37
+    },
+    {
+      "cell_id": "WF-R09-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 45.47,
+      "modis_lst_c": 44.44,
+      "era5_skin_temp_c": 40.91,
+      "imd_station_air_c": 38.07
+    },
+    {
+      "cell_id": "WF-R01-C11",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.63,
+      "modis_lst_c": 40.61,
+      "era5_skin_temp_c": 39.22,
+      "imd_station_air_c": 37.29
+    },
+    {
+      "cell_id": "WF-R15-C01",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.26,
+      "modis_lst_c": 37.49,
+      "era5_skin_temp_c": 38.4,
+      "imd_station_air_c": 37.08
+    },
+    {
+      "cell_id": "WF-R01-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.17,
+      "modis_lst_c": 25.03,
+      "era5_skin_temp_c": 28.31,
+      "imd_station_air_c": 26.47
+    },
+    {
+      "cell_id": "WF-R09-C09",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 43.48,
+      "modis_lst_c": 42.15,
+      "era5_skin_temp_c": 40.3,
+      "imd_station_air_c": 38.1
+    },
+    {
+      "cell_id": "WF-R16-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.86,
+      "modis_lst_c": 27.43,
+      "era5_skin_temp_c": 28.15,
+      "imd_station_air_c": 26.96
+    },
+    {
+      "cell_id": "WF-R12-C07",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.21,
+      "modis_lst_c": 26.22,
+      "era5_skin_temp_c": 29.33,
+      "imd_station_air_c": 26.38
+    },
+    {
+      "cell_id": "WF-R05-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.34,
+      "modis_lst_c": 27.41,
+      "era5_skin_temp_c": 28.14,
+      "imd_station_air_c": 25.96
+    },
+    {
+      "cell_id": "WF-R11-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.44,
+      "modis_lst_c": 34.56,
+      "era5_skin_temp_c": 37.53,
+      "imd_station_air_c": 35.83
+    },
+    {
+      "cell_id": "WF-R15-C04",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.62,
+      "modis_lst_c": 36.25,
+      "era5_skin_temp_c": 39.32,
+      "imd_station_air_c": 37.0
+    },
+    {
+      "cell_id": "WF-R06-C04",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.89,
+      "modis_lst_c": 39.72,
+      "era5_skin_temp_c": 39.17,
+      "imd_station_air_c": 36.72
+    },
+    {
+      "cell_id": "WF-R07-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.44,
+      "modis_lst_c": 30.89,
+      "era5_skin_temp_c": 29.68,
+      "imd_station_air_c": 26.43
+    },
+    {
+      "cell_id": "WF-R16-C18",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.64,
+      "modis_lst_c": 25.74,
+      "era5_skin_temp_c": 27.53,
+      "imd_station_air_c": 26.12
+    },
+    {
+      "cell_id": "WF-R06-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 22.0,
+      "modis_lst_c": 20.64,
+      "era5_skin_temp_c": 26.08,
+      "imd_station_air_c": 25.58
+    },
+    {
+      "cell_id": "WF-R08-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 35.85,
+      "modis_lst_c": 35.65,
+      "era5_skin_temp_c": 31.67,
+      "imd_station_air_c": 27.8
+    },
+    {
+      "cell_id": "WF-R16-C01",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.34,
+      "modis_lst_c": 35.16,
+      "era5_skin_temp_c": 36.49,
+      "imd_station_air_c": 35.06
+    },
+    {
+      "cell_id": "WF-R09-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 35.02,
+      "modis_lst_c": 34.31,
+      "era5_skin_temp_c": 29.8,
+      "imd_station_air_c": 28.1
+    },
+    {
+      "cell_id": "WF-R03-C18",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.44,
+      "modis_lst_c": 38.36,
+      "era5_skin_temp_c": 38.17,
+      "imd_station_air_c": 35.92
+    },
+    {
+      "cell_id": "WF-R14-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.25,
+      "modis_lst_c": 24.57,
+      "era5_skin_temp_c": 28.55,
+      "imd_station_air_c": 26.32
+    },
+    {
+      "cell_id": "WF-R05-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.56,
+      "modis_lst_c": 29.55,
+      "era5_skin_temp_c": 28.61,
+      "imd_station_air_c": 26.71
+    },
+    {
+      "cell_id": "WF-R08-C07",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 43.75,
+      "modis_lst_c": 44.11,
+      "era5_skin_temp_c": 41.54,
+      "imd_station_air_c": 37.92
+    },
+    {
+      "cell_id": "WF-R16-C09",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.48,
+      "modis_lst_c": 26.31,
+      "era5_skin_temp_c": 28.19,
+      "imd_station_air_c": 26.6
+    },
+    {
+      "cell_id": "WF-R11-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.13,
+      "modis_lst_c": 26.39,
+      "era5_skin_temp_c": 28.11,
+      "imd_station_air_c": 26.59
+    },
+    {
+      "cell_id": "WF-R14-C17",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.73,
+      "modis_lst_c": 36.2,
+      "era5_skin_temp_c": 36.83,
+      "imd_station_air_c": 36.65
+    },
+    {
+      "cell_id": "WF-R16-C06",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.87,
+      "modis_lst_c": 36.61,
+      "era5_skin_temp_c": 37.71,
+      "imd_station_air_c": 36.61
+    },
+    {
+      "cell_id": "WF-R11-C10",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 29.95,
+      "modis_lst_c": 29.37,
+      "era5_skin_temp_c": 34.68,
+      "imd_station_air_c": 35.56
+    },
+    {
+      "cell_id": "WF-R12-C02",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 39.2,
+      "modis_lst_c": 39.08,
+      "era5_skin_temp_c": 39.43,
+      "imd_station_air_c": 36.99
+    },
+    {
+      "cell_id": "WF-R05-C04",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 22.0,
+      "modis_lst_c": 21.83,
+      "era5_skin_temp_c": 25.57,
+      "imd_station_air_c": 25.17
+    },
+    {
+      "cell_id": "WF-R04-C14",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.0,
+      "modis_lst_c": 36.06,
+      "era5_skin_temp_c": 38.19,
+      "imd_station_air_c": 35.78
+    },
+    {
+      "cell_id": "WF-R14-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.6,
+      "modis_lst_c": 27.3,
+      "era5_skin_temp_c": 27.81,
+      "imd_station_air_c": 26.9
+    },
+    {
+      "cell_id": "WF-R16-C03",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.66,
+      "modis_lst_c": 24.84,
+      "era5_skin_temp_c": 28.13,
+      "imd_station_air_c": 26.1
+    },
+    {
+      "cell_id": "WF-R04-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.92,
+      "modis_lst_c": 26.39,
+      "era5_skin_temp_c": 27.63,
+      "imd_station_air_c": 26.25
+    },
+    {
+      "cell_id": "WF-R09-C06",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 43.61,
+      "modis_lst_c": 43.84,
+      "era5_skin_temp_c": 41.52,
+      "imd_station_air_c": 37.77
+    },
+    {
+      "cell_id": "WF-R04-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 32.02,
+      "modis_lst_c": 31.07,
+      "era5_skin_temp_c": 30.98,
+      "imd_station_air_c": 27.64
+    },
+    {
+      "cell_id": "WF-R12-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.55,
+      "modis_lst_c": 25.55,
+      "era5_skin_temp_c": 27.1,
+      "imd_station_air_c": 26.37
+    },
+    {
+      "cell_id": "WF-R04-C07",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.46,
+      "modis_lst_c": 27.89,
+      "era5_skin_temp_c": 27.41,
+      "imd_station_air_c": 26.22
+    },
+    {
+      "cell_id": "WF-R01-C16",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.51,
+      "modis_lst_c": 26.37,
+      "era5_skin_temp_c": 28.16,
+      "imd_station_air_c": 26.23
+    },
+    {
+      "cell_id": "WF-R08-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 31.15,
+      "modis_lst_c": 31.68,
+      "era5_skin_temp_c": 28.73,
+      "imd_station_air_c": 27.32
+    },
+    {
+      "cell_id": "WF-R11-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.91,
+      "modis_lst_c": 36.23,
+      "era5_skin_temp_c": 37.73,
+      "imd_station_air_c": 36.65
+    },
+    {
+      "cell_id": "WF-R09-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 25.37,
+      "modis_lst_c": 25.07,
+      "era5_skin_temp_c": 27.5,
+      "imd_station_air_c": 25.4
+    },
+    {
+      "cell_id": "WF-R12-C12",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.4,
+      "modis_lst_c": 26.95,
+      "era5_skin_temp_c": 27.54,
+      "imd_station_air_c": 26.69
+    },
+    {
+      "cell_id": "WF-R05-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.09,
+      "modis_lst_c": 26.11,
+      "era5_skin_temp_c": 27.83,
+      "imd_station_air_c": 27.23
+    },
+    {
+      "cell_id": "WF-R10-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.95,
+      "modis_lst_c": 38.93,
+      "era5_skin_temp_c": 38.7,
+      "imd_station_air_c": 36.49
+    },
+    {
+      "cell_id": "WF-R07-C10",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.96,
+      "modis_lst_c": 30.85,
+      "era5_skin_temp_c": 30.03,
+      "imd_station_air_c": 27.51
+    },
+    {
+      "cell_id": "WF-R04-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 44.33,
+      "modis_lst_c": 43.63,
+      "era5_skin_temp_c": 39.78,
+      "imd_station_air_c": 37.1
+    },
+    {
+      "cell_id": "WF-R05-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.7,
+      "modis_lst_c": 35.43,
+      "era5_skin_temp_c": 37.4,
+      "imd_station_air_c": 36.02
+    },
+    {
+      "cell_id": "WF-R02-C16",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.21,
+      "modis_lst_c": 27.15,
+      "era5_skin_temp_c": 28.62,
+      "imd_station_air_c": 27.0
+    },
+    {
+      "cell_id": "WF-R01-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.59,
+      "modis_lst_c": 28.69,
+      "era5_skin_temp_c": 28.36,
+      "imd_station_air_c": 26.68
+    },
+    {
+      "cell_id": "WF-R16-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.65,
+      "modis_lst_c": 34.95,
+      "era5_skin_temp_c": 37.4,
+      "imd_station_air_c": 35.92
+    },
+    {
+      "cell_id": "WF-R08-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.66,
+      "modis_lst_c": 27.24,
+      "era5_skin_temp_c": 28.83,
+      "imd_station_air_c": 26.91
+    },
+    {
+      "cell_id": "WF-R02-C14",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.86,
+      "modis_lst_c": 38.09,
+      "era5_skin_temp_c": 39.1,
+      "imd_station_air_c": 36.96
+    },
+    {
+      "cell_id": "WF-R14-C07",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.75,
+      "modis_lst_c": 36.76,
+      "era5_skin_temp_c": 38.08,
+      "imd_station_air_c": 37.01
+    },
+    {
+      "cell_id": "WF-R02-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 31.58,
+      "modis_lst_c": 31.31,
+      "era5_skin_temp_c": 29.11,
+      "imd_station_air_c": 27.2
+    },
+    {
+      "cell_id": "WF-R07-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.41,
+      "modis_lst_c": 41.42,
+      "era5_skin_temp_c": 39.98,
+      "imd_station_air_c": 36.87
+    },
+    {
+      "cell_id": "WF-R15-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.16,
+      "modis_lst_c": 35.4,
+      "era5_skin_temp_c": 39.09,
+      "imd_station_air_c": 36.34
+    },
+    {
+      "cell_id": "WF-R05-C18",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.37,
+      "modis_lst_c": 27.36,
+      "era5_skin_temp_c": 27.3,
+      "imd_station_air_c": 27.0
+    },
+    {
+      "cell_id": "WF-R08-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 45.35,
+      "modis_lst_c": 44.96,
+      "era5_skin_temp_c": 39.52,
+      "imd_station_air_c": 38.14
+    },
+    {
+      "cell_id": "WF-R11-C05",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.47,
+      "modis_lst_c": 28.44,
+      "era5_skin_temp_c": 29.71,
+      "imd_station_air_c": 27.49
+    },
+    {
+      "cell_id": "WF-R02-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.41,
+      "modis_lst_c": 30.37,
+      "era5_skin_temp_c": 29.53,
+      "imd_station_air_c": 27.0
+    },
+    {
+      "cell_id": "WF-R10-C16",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 24.48,
+      "modis_lst_c": 24.68,
+      "era5_skin_temp_c": 28.83,
+      "imd_station_air_c": 25.83
+    },
+    {
+      "cell_id": "WF-R13-C03",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.97,
+      "modis_lst_c": 38.33,
+      "era5_skin_temp_c": 38.4,
+      "imd_station_air_c": 36.61
+    },
+    {
+      "cell_id": "WF-R09-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 30.64,
+      "modis_lst_c": 30.11,
+      "era5_skin_temp_c": 28.82,
+      "imd_station_air_c": 27.38
+    },
+    {
+      "cell_id": "WF-R05-C18",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.86,
+      "modis_lst_c": 37.55,
+      "era5_skin_temp_c": 38.15,
+      "imd_station_air_c": 37.51
+    },
+    {
+      "cell_id": "WF-R13-C16",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.51,
+      "modis_lst_c": 35.47,
+      "era5_skin_temp_c": 37.75,
+      "imd_station_air_c": 36.65
+    },
+    {
+      "cell_id": "WF-R14-C15",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.53,
+      "modis_lst_c": 26.76,
+      "era5_skin_temp_c": 27.83,
+      "imd_station_air_c": 26.71
+    },
+    {
+      "cell_id": "WF-R15-C04",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.64,
+      "modis_lst_c": 26.19,
+      "era5_skin_temp_c": 28.2,
+      "imd_station_air_c": 26.4
+    },
+    {
+      "cell_id": "WF-R03-C13",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.41,
+      "modis_lst_c": 41.09,
+      "era5_skin_temp_c": 39.61,
+      "imd_station_air_c": 37.33
+    },
+    {
+      "cell_id": "WF-R11-C09",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.45,
+      "modis_lst_c": 26.12,
+      "era5_skin_temp_c": 28.67,
+      "imd_station_air_c": 26.01
+    },
+    {
+      "cell_id": "WF-R05-C10",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.73,
+      "modis_lst_c": 39.67,
+      "era5_skin_temp_c": 39.34,
+      "imd_station_air_c": 38.24
+    },
+    {
+      "cell_id": "WF-R04-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.85,
+      "modis_lst_c": 28.59,
+      "era5_skin_temp_c": 27.86,
+      "imd_station_air_c": 26.97
+    },
+    {
+      "cell_id": "WF-R13-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 38.2,
+      "modis_lst_c": 37.97,
+      "era5_skin_temp_c": 39.22,
+      "imd_station_air_c": 37.14
+    },
+    {
+      "cell_id": "WF-R03-C11",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 35.39,
+      "modis_lst_c": 34.96,
+      "era5_skin_temp_c": 30.24,
+      "imd_station_air_c": 27.94
+    },
+    {
+      "cell_id": "WF-R06-C04",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.84,
+      "modis_lst_c": 28.34,
+      "era5_skin_temp_c": 29.36,
+      "imd_station_air_c": 27.18
+    },
+    {
+      "cell_id": "WF-R08-C10",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 30.03,
+      "modis_lst_c": 29.37,
+      "era5_skin_temp_c": 36.01,
+      "imd_station_air_c": 34.96
+    },
+    {
+      "cell_id": "WF-R07-C01",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 29.49,
+      "modis_lst_c": 28.85,
+      "era5_skin_temp_c": 29.55,
+      "imd_station_air_c": 26.52
+    },
+    {
+      "cell_id": "WF-R14-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.16,
+      "modis_lst_c": 25.05,
+      "era5_skin_temp_c": 28.27,
+      "imd_station_air_c": 26.41
+    },
+    {
+      "cell_id": "WF-R16-C18",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.25,
+      "modis_lst_c": 36.8,
+      "era5_skin_temp_c": 38.98,
+      "imd_station_air_c": 36.97
+    },
+    {
+      "cell_id": "WF-R09-C15",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.73,
+      "modis_lst_c": 35.44,
+      "era5_skin_temp_c": 37.31,
+      "imd_station_air_c": 36.56
+    },
+    {
+      "cell_id": "WF-R07-C09",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 42.13,
+      "modis_lst_c": 41.22,
+      "era5_skin_temp_c": 40.03,
+      "imd_station_air_c": 37.74
+    },
+    {
+      "cell_id": "WF-R11-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.06,
+      "modis_lst_c": 25.41,
+      "era5_skin_temp_c": 27.4,
+      "imd_station_air_c": 26.24
+    },
+    {
+      "cell_id": "WF-R09-C01",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 41.56,
+      "modis_lst_c": 40.6,
+      "era5_skin_temp_c": 40.01,
+      "imd_station_air_c": 37.86
+    },
+    {
+      "cell_id": "WF-R07-C01",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 39.89,
+      "modis_lst_c": 39.9,
+      "era5_skin_temp_c": 38.95,
+      "imd_station_air_c": 37.03
+    },
+    {
+      "cell_id": "WF-R05-C06",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 40.72,
+      "modis_lst_c": 39.78,
+      "era5_skin_temp_c": 37.91,
+      "imd_station_air_c": 36.48
+    },
+    {
+      "cell_id": "WF-R15-C13",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.88,
+      "modis_lst_c": 26.24,
+      "era5_skin_temp_c": 28.07,
+      "imd_station_air_c": 26.9
+    },
+    {
+      "cell_id": "WF-R09-C07",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 44.03,
+      "modis_lst_c": 43.12,
+      "era5_skin_temp_c": 41.25,
+      "imd_station_air_c": 37.31
+    },
+    {
+      "cell_id": "WF-R04-C16",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.02,
+      "modis_lst_c": 27.55,
+      "era5_skin_temp_c": 27.95,
+      "imd_station_air_c": 27.76
+    },
+    {
+      "cell_id": "WF-R12-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.78,
+      "modis_lst_c": 27.24,
+      "era5_skin_temp_c": 28.99,
+      "imd_station_air_c": 27.15
+    },
+    {
+      "cell_id": "WF-R03-C05",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 43.41,
+      "modis_lst_c": 42.58,
+      "era5_skin_temp_c": 40.08,
+      "imd_station_air_c": 38.25
+    },
+    {
+      "cell_id": "WF-R14-C12",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 35.91,
+      "modis_lst_c": 35.18,
+      "era5_skin_temp_c": 37.11,
+      "imd_station_air_c": 36.68
+    },
+    {
+      "cell_id": "WF-R04-C08",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 37.89,
+      "modis_lst_c": 38.03,
+      "era5_skin_temp_c": 40.45,
+      "imd_station_air_c": 37.16
+    },
+    {
+      "cell_id": "WF-R16-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 26.61,
+      "modis_lst_c": 26.95,
+      "era5_skin_temp_c": 28.14,
+      "imd_station_air_c": 26.6
+    },
+    {
+      "cell_id": "WF-R09-C06",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 33.44,
+      "modis_lst_c": 32.42,
+      "era5_skin_temp_c": 29.57,
+      "imd_station_air_c": 27.97
+    },
+    {
+      "cell_id": "WF-R07-C17",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 27.3,
+      "modis_lst_c": 27.25,
+      "era5_skin_temp_c": 27.94,
+      "imd_station_air_c": 26.9
+    },
+    {
+      "cell_id": "WF-R09-C02",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 43.64,
+      "modis_lst_c": 42.87,
+      "era5_skin_temp_c": 39.82,
+      "imd_station_air_c": 37.92
+    },
+    {
+      "cell_id": "WF-R12-C02",
+      "obs_date": "2023-12-18",
+      "landsat_lst_c": 28.43,
+      "modis_lst_c": 27.82,
+      "era5_skin_temp_c": 28.46,
+      "imd_station_air_c": 25.81
+    },
+    {
+      "cell_id": "WF-R05-C09",
+      "obs_date": "2025-04-10",
+      "landsat_lst_c": 36.98,
+      "modis_lst_c": 36.02,
+      "era5_skin_temp_c": 38.31,
+      "imd_station_air_c": 36.45
+    }
+  ]
+}
