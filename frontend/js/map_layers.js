@@ -146,20 +146,28 @@ window.WF_MAPS = (function () {
       setTimeout(() => instances[containerId].map.invalidateSize(), 60);
       return instances[containerId];
     }
-    const map = L.map(containerId, { zoomControl: true }).setView([12.985, 77.740], 13);
+    const map = L.map(containerId, { zoomControl: false }).setView([12.985, 77.740], 13);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    const esriStreet = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri &mdash; Street Map", maxZoom: 19 }
+    );
     const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
-      maxZoom: 18,
-    });
-    const cartoLight = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
       maxZoom: 19,
     });
     const esriSat = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      { attribution: "Tiles &copy; Esri", maxZoom: 18 }
+      { attribution: "Tiles &copy; Esri", maxZoom: 19 }
     );
-    cartoLight.addTo(map);
+    const esriLabels = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Labels &copy; Esri", maxZoom: 19 }
+    );
+    const satHybrid = L.layerGroup([esriSat, esriLabels]);
+
+    esriStreet.addTo(map);
     const placePane = map.createPane("placeLabelsPane");
     placePane.style.zIndex = 650;
     placePane.style.pointerEvents = "none";
@@ -169,12 +177,56 @@ window.WF_MAPS = (function () {
 
     L.control
       .layers(
-        { "Clean Light": cartoLight, OpenStreetMap: osm, Satellite: esriSat },
-        { "Place Names": placeLayer }
+        {
+          "Street Map": esriStreet,
+          OpenStreetMap: osm,
+          "Satellite + Labels": satHybrid,
+        },
+        { "Place Names": placeLayer },
+        { position: "topright" }
       )
       .addTo(map);
 
-    instances[containerId] = { map, layer: null, placeLayer, layersById: {} };
+    // Google Maps-style bottom-left Street / Satellite switcher
+    const QuickSwitch = L.Control.extend({
+      options: { position: "bottomleft" },
+      onAdd: function () {
+        const container = L.DomUtil.create("div", "leaflet-bar");
+        container.style.border = "none";
+        const btn = L.DomUtil.create("button", "gmap-basemap-btn", container);
+        btn.type = "button";
+        let activeBase = "street";
+
+        function refreshBtn() {
+          if (activeBase === "street") {
+            btn.innerHTML = `<span class="gmap-basemap-swatch" style="background:linear-gradient(135deg,#14532d,#0f172a)"></span>Satellite`;
+          } else {
+            btn.innerHTML = `<span class="gmap-basemap-swatch" style="background:linear-gradient(135deg,#fde047,#e2e8f0)"></span>Street Map`;
+          }
+        }
+        refreshBtn();
+
+        L.DomEvent.disableClickPropagation(container);
+        btn.onclick = () => {
+          if (activeBase === "street") {
+            map.removeLayer(esriStreet);
+            map.removeLayer(osm);
+            satHybrid.addTo(map);
+            activeBase = "sat";
+          } else {
+            map.removeLayer(satHybrid);
+            map.removeLayer(osm);
+            esriStreet.addTo(map);
+            activeBase = "street";
+          }
+          refreshBtn();
+        };
+        return container;
+      },
+    });
+    new QuickSwitch().addTo(map);
+
+    instances[containerId] = { map, layer: null, placeLayer, layersById: {}, fillOpacity: 0.48 };
     return instances[containerId];
   }
 
@@ -214,20 +266,34 @@ window.WF_MAPS = (function () {
     }
   }
 
+  function setGridOpacity(containerId, opacity) {
+    const inst = instances[containerId];
+    if (!inst) return;
+    inst.fillOpacity = opacity;
+    if (inst.layer) {
+      inst.layer.setStyle({ fillOpacity: opacity });
+    }
+  }
+
   function renderLayer(containerId, geojson, mode, onCellClick, legendContainerId, options = {}) {
     const inst = ensureMap(containerId);
     if (inst.layer) {
       inst.map.removeLayer(inst.layer);
     }
     inst.layersById = {};
+    const activeOpacity = options.fillOpacity !== undefined ? options.fillOpacity : inst.fillOpacity;
+    inst.fillOpacity = activeOpacity;
 
     inst.layer = L.geoJSON(geojson, {
       style: (feat) => ({
         color: "#0f172a",
-        weight: 0.55,
-        opacity: 0.45,
+        weight: 0.6,
+        opacity: activeOpacity === 0 ? 0.12 : 0.32,
         fillColor: getColor(feat.properties, mode),
-        fillOpacity: mode === "compliance" && feat.properties.flag_type === "Stable / Compliant" ? 0.32 : 0.72,
+        fillOpacity:
+          mode === "compliance" && feat.properties.flag_type === "Stable / Compliant"
+            ? Math.min(0.28, activeOpacity)
+            : activeOpacity,
       }),
       onEachFeature: (feat, layer) => {
         const p = feat.properties;
@@ -305,5 +371,5 @@ window.WF_MAPS = (function () {
     return true;
   }
 
-  return { ensureMap, renderLayer, focusCell, colorForZone, setPlaces, setPlaceLabelsVisible };
+  return { ensureMap, renderLayer, focusCell, colorForZone, setPlaces, setPlaceLabelsVisible, setGridOpacity };
 })();

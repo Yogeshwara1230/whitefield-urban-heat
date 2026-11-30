@@ -27,6 +27,7 @@
     mapWard: "All",
     mapZone: "All",
     showPlaceLabels: true,
+    mapOpacity: 0.48,
     shapData: null,
     modelsData: null,
     validationData: null,
@@ -320,9 +321,17 @@
         <div class="toolbar-item" style="flex:1;min-width:190px">
           <label>Search Place, Ward or Cell ID</label>
           <div style="display:flex;gap:6px">
-            <input id="hmSearch" class="input-ctrl" style="flex:1" placeholder="e.g. ITPL, Varthur Lake, Brookefield, Hope Farm..." value="${esc(state.mapSearch)}" />
+            <input id="hmSearch" list="wfPlacesDatalist" class="input-ctrl" style="flex:1" placeholder="e.g. ITPL, Varthur Lake, Brookefield, Hope Farm..." value="${esc(state.mapSearch)}" />
+            <datalist id="wfPlacesDatalist">
+              ${(state.overview.places || []).map((pl) => `<option value="${esc(pl.name)}"></option>`).join("")}
+            </datalist>
             <button id="hmSearchBtn" class="btn btn-primary btn-sm">Find</button>
+            <button id="hmResetBtn" class="btn btn-outline btn-sm" title="Reset filters to all Whitefield">All</button>
           </div>
+        </div>
+        <div class="toolbar-item">
+          <label>Heat Opacity: <span id="hmOpacityVal">${Math.round(state.mapOpacity * 100)}%</span></label>
+          <input id="hmOpacity" type="range" min="0" max="90" step="5" value="${Math.round(state.mapOpacity * 100)}" style="width:110px" />
         </div>
         <div class="toolbar-item" style="justify-content:flex-end">
           <label>Map Overlay</label>
@@ -359,6 +368,7 @@
       WF_MAPS.renderLayer("heatMapCanvas", geo, state.mapLayer, showInspector, "heatMapLegend", {
         places: geo.places,
         showPlaceLabels: state.showPlaceLabels,
+        fillOpacity: state.mapOpacity,
       });
       if (geo.features.length > 0) {
         const target = geo.features.find((f) => f.properties.cell_id === state.selectedCellId) || geo.features[0];
@@ -439,6 +449,21 @@
     el.querySelector("#hmPlaceLabels").onchange = (e) => {
       state.showPlaceLabels = e.target.checked;
       WF_MAPS.setPlaceLabelsVisible("heatMapCanvas", state.showPlaceLabels);
+    };
+    el.querySelector("#hmOpacity").oninput = (e) => {
+      const pct = Number(e.target.value);
+      el.querySelector("#hmOpacityVal").textContent = `${pct}%`;
+      state.mapOpacity = pct / 100.0;
+      WF_MAPS.setGridOpacity("heatMapCanvas", state.mapOpacity);
+    };
+    el.querySelector("#hmResetBtn").onclick = () => {
+      state.mapWard = "All";
+      state.mapZone = "All";
+      state.mapSearch = "";
+      el.querySelector("#hmWard").value = "All";
+      el.querySelector("#hmZone").value = "All";
+      el.querySelector("#hmSearch").value = "";
+      draw();
     };
     el.querySelector("#hmSearchBtn").onclick = () => {
       state.mapSearch = el.querySelector("#hmSearch").value.trim();

@@ -539,6 +539,35 @@ body {
   display: none;
 }
 
+/* Google Maps-style Satellite/Street quick switcher card */
+.gmap-basemap-btn {
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+  padding: 5px 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gmap-basemap-btn:hover {
+  background: #f1f5f9;
+}
+
+.gmap-basemap-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  display: inline-block;
+}
+
 /* Badges & Pills */
 .badge {
   display: inline-flex;
